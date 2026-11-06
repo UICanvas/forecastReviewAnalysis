@@ -1,0 +1,66 @@
+@use './styles/tokens' as *;
+
+
+// IBM Products styles without duplicating Carbon
+@use "@carbon/ibm-products/scss/index-without-carbon";
+
+body {
+    font-family: 'IBM Plex Sans', 'Helvetica Neue', Arial, sans-serif !important;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+/* For code/pre elements */
+code,
+pre {
+    font-family: 'IBM Plex Mono', monospace;
+}
+
+/* For headings */
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+    font-family: 'IBM Plex Sans', 'Helvetica Neue', Arial, sans-serif;
+    font-weight: 600;
+}
+
+#toast-container {
+    position: fixed;
+    bottom: 10px;
+    right: 10px;
+    z-index: 9999;
+}
+
+.clickable-icon {
+    cursor: pointer;
+}
+
+hr {
+    border-color: $border-subtle;
+    background-color: transparent;
+}
+
+//Multiselect
+.filters-outer {
+    .cds--list-box__menu {
+        width: max-content;
+        min-width: 100%;
+    }
+
+    .cds--list-box__menu-item__option {
+        white-space: nowrap;
+    }
+}
+
+.cds--loading-overlay {
+    position: fixed !important;
+    z-index: 10000 !important;
+}
+
+//Notification panel
+.c4p--notifications-panel__container {
+    z-index: 8000 !important;
+}

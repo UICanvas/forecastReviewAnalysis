@@ -1,0 +1,517 @@
+@use "@carbon/react/scss/spacing" as *;
+@use "@carbon/react/scss/type" as *;
+@use "@carbon/react/scss/theme" as *;
+
+.header-component {
+  padding-top: 48px;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  overflow: hidden;
+
+  .login-header.cds--header {
+    background-color: $layer-background-02;
+
+    .cds--header__name--prefix {
+      display: none;
+    }
+  }
+
+  // Side nav title — hidden by default, shown only on small screens
+  .side-nav-title {
+    display: none;
+    // Reset any styles inherited from SideNavItems children
+    padding: 0;
+    cursor: default;
+    background: none;
+    pointer-events: none;
+
+    &:hover {
+      background: none;
+    }
+  }
+
+  .cds--side-nav__navigation {
+    border-right: 1px solid $border-subtle;
+
+    .cds--side-nav__item {
+      cursor: pointer;
+    }
+
+    // Disabled navigation links styling
+    .disabled-nav-link {
+      opacity: 0.5;
+      cursor: not-allowed !important;
+      pointer-events: auto !important;
+
+      &:hover {
+        background-color: transparent !important;
+      }
+
+      .cds--side-nav__link-text {
+        color: var(--cds-text-disabled) !important;
+      }
+
+      svg {
+        fill: var(--cds-icon-disabled) !important;
+      }
+    }
+  }
+
+  .timeline-div {
+    padding: 0 10px;
+    font-size: 12px;
+    font-weight: 600;
+    margin: 0 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: $text-secondary;
+  }
+
+  .user-icon-section {
+    margin: 0.5rem;
+    justify-content: flex-start;
+    align-items: center;
+    gap: 0.5rem;
+    display: flex;
+    width: 100%;
+    margin-left: 2.25rem;
+
+    svg {
+      width: 2rem;
+    }
+
+    .name-text {
+      font-size: 12px;
+      max-width: 75%;
+    }
+  }
+
+  .toggle-container {
+    display: flex;
+    justify-content: space-between;
+  }
+
+  .name-circle {
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    background-color: $background-brand;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 600;
+    font-size: 0.75rem;
+    color: $text-on-color;
+    pointer-events: none;
+  }
+
+  .notification-icon-wrapper {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    .notification-badge {
+      position: absolute;
+      top: -2px;
+      right: -2px;
+      width: 8px;
+      height: 8px;
+      background-color: $support-error;
+      border-radius: 50%;
+    }
+  }
+
+  .header-icon {
+    padding: 0 1rem;
+    margin-left: -0.5rem;
+
+    img {
+      width: 85px;
+    }
+  }
+
+  // Main content area wrapper - 2-column grid layout
+  .main-content-wrapper {
+    display: flex;
+    flex: 1;
+    overflow: hidden;
+    position: relative;
+  }
+
+  // Content area that shrinks when chat is open
+  .content-area {
+    flex: 1;
+    overflow-y: overlay; // Use overlay to not take up space
+    overflow-x: hidden;
+    transition: all 0.3s ease;
+    min-width: 0; // Important for flex shrinking
+    display: flex;
+    flex-direction: column;
+
+    &>div:not(.login-new-page) {
+      margin-left: 3rem;
+    }
+
+    // When chat is open (visible), content area takes remaining space — desktop only
+    .main-content-wrapper:has(.chat-bot-container--visible) & {
+      flex: 1 1 auto;
+
+      // Below 1055px: chat occupies 100% — hide content area entirely
+      @media (max-width: 1055px) {
+        display: none;
+      }
+    }
+
+    // Custom scrollbar styling for webkit browsers - thin overlay scrollbar
+    &::-webkit-scrollbar {
+      width: 6px;
+    }
+
+    &::-webkit-scrollbar-track {
+      background: transparent;
+    }
+
+    &::-webkit-scrollbar-thumb {
+      background: rgba(128, 128, 128, 0.3);
+      border-radius: 3px;
+
+      &:hover {
+        background: rgba(128, 128, 128, 0.5);
+      }
+    }
+
+    // For Firefox
+    scrollbar-width: thin;
+    scrollbar-color: rgba(128, 128, 128, 0.3) transparent;
+  }
+
+  // Global Chat Styles - Now part of flex layout
+  .chat-bot-container {
+    width: 400px;
+    flex-shrink: 0;
+    box-shadow: -2px 0 8px rgba(0, 0, 0, 0.1);
+    display: flex;
+    flex-direction: row;
+    transition: width 0.3s ease;
+
+    .chat-resize-handle {
+      width: 8px;
+      min-width: 8px;
+      height: 100%;
+      background: transparent;
+      cursor: col-resize !important;
+      flex-shrink: 0;
+      transition: background 0.2s ease;
+      user-select: none;
+      z-index: 1001;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      touch-action: none;
+      -webkit-user-select: none;
+      -webkit-touch-callout: none;
+
+      &::before {
+        content: "";
+        position: absolute;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 1px;
+        height: 100%;
+        background: $border-subtle;
+        transition: background 0.2s ease;
+      }
+
+      &:hover {
+        &::before {
+          background: $link-primary;
+          width: 2px;
+        }
+      }
+
+      &.dragging {
+        &::before {
+          background: $link-primary;
+          width: 2px;
+        }
+      }
+
+      .chat-resize-handle-line {
+        position: relative;
+        width: 3px;
+        height: 40px;
+        background: $border-subtle;
+        border-radius: 2px;
+        pointer-events: none;
+        z-index: 1002;
+        transition: background 0.2s ease;
+      }
+
+      &:hover .chat-resize-handle-line,
+      &.dragging .chat-resize-handle-line {
+        background: $link-primary;
+        opacity: 1;
+      }
+    }
+
+    // Chat content wrapper
+    .chatbot-component {
+      flex: 1;
+      width: 100%;
+      min-width: 0;
+    }
+  }
+
+  .right-side-bar {
+    .switcher-item--disabled {
+      cursor: not-allowed !important;
+      pointer-events: auto !important;
+
+      .cds--switcher__item-link {
+        cursor: not-allowed !important;
+        pointer-events: auto !important;
+      }
+
+      .text-div {
+        opacity: 0.5;
+        cursor: not-allowed !important;
+        pointer-events: auto !important;
+      }
+    }
+  }
+}
+
+// When workspace is maximized, push every element behind the fixed overlay.
+// The overlay host has position:fixed + z-index:9000 (set inline by WorkspaceExample).
+// We must explicitly establish lower stacking contexts for every sibling that
+
+body.workspace-overlay-active {
+
+  // Isolate the entire layout into a stacking context at z-index 0 so the
+  // overlay (child of .chat-bot-container) wins with its z-index 9000.
+  .header-component {
+    position: relative;
+    z-index: 0;
+    isolation: isolate;
+  }
+
+  // The main dashboard content area must be pushed behind — set both
+  // isolation and z-index so nothing inside it can escape above the overlay.
+  .content-area {
+    position: relative !important;
+    z-index: 0 !important;
+    isolation: isolate !important;
+  }
+
+  // The wrapper that contains both content-area and chat-bot-container
+  .main-content-wrapper {
+    position: relative;
+    z-index: 0;
+    isolation: isolate;
+  }
+
+  // Force the Carbon side nav rail behind — Carbon uses its own high z-index
+  .cds--side-nav {
+    z-index: 0 !important;
+  }
+
+  // Keep the top header bar itself below the overlay (Carbon fixes it at ~8000)
+  .cds--header {
+    z-index: 1 !important;
+  }
+
+  // Hide the chat resize handle — it sits at z-index:1001 and bleeds through
+  // as a visible vertical line on top of the fixed workspace overlay.
+  .chat-resize-handle {
+    display: none !important;
+  }
+}
+
+// On mobile, when the workspace panel is open:
+// - Hide the chat shell header buttons via CSS custom properties
+// - Overlay the workspace slot element as a fixed layer below the 48px app
+//   header so the WorkspaceShell toolbar (Close button) is fully visible.
+body.workspace-mobile-active {
+  @media (max-width: 671px) {
+    .chat-bot-container {
+
+      // Kill the ≡ history toggle and × close buttons in the AI Chat header
+      .chat-custom-element-sidebar {
+        --cds--ai-chat-header-menu-button-display: none !important;
+        --cds--ai-chat-header-minimize-button-display: none !important;
+      }
+
+      // Expand the workspace slot to cover everything below the app header
+      [slot="workspacePanelElement"],
+      [data-slot="workspacePanelElement"] {
+        position: fixed !important;
+        top: 48px !important;
+        left: 0 !important;
+        right: 0 !important;
+        bottom: 0 !important;
+        width: 100vw !important;
+        height: calc(100vh - 48px) !important;
+        z-index: 9000 !important;
+
+        // Ensure WorkspaceShell fills the slot
+        >* {
+          height: 100% !important;
+        }
+      }
+    }
+  }
+}
+
+// Global cursor style when dragging chat panel
+body.dragging-chat-resize {
+  cursor: col-resize !important;
+  user-select: none;
+
+  * {
+    cursor: col-resize !important;
+  }
+}
+
+@media (min-width: 631px) and (max-width: 1055px) {
+  .header-component {
+    .chat-bot-container {
+      margin-left: 3rem;
+      width: calc(100% - 3rem) !important;
+    }
+  }
+}
+
+// 425px - Large - Mobile
+@media (max-width: 630px) {
+  .header-component {
+    .header-icon {
+      padding-left: 0;
+    }
+
+    // Hide the text app name on mobile but keep the logo visible
+    .cds--header__name:not(.header-icon) {
+      display: none;
+    }
+
+    .timeline-div {
+      padding: 0;
+      margin: 0;
+    }
+
+    .cds--side-nav {
+      // Hide the rail completely on mobile
+      transform: translateX(-100%);
+      visibility: hidden;
+      transition:
+        transform 0.11s cubic-bezier(0.2, 0, 1, 0.9),
+        visibility 0s 0.11s;
+
+      &.cds--side-nav--expanded {
+        // Show when hamburger is clicked
+        transform: translateX(0);
+        visibility: visible;
+        transition:
+          transform 0.11s cubic-bezier(0.2, 0, 1, 0.9),
+          visibility 0s;
+      }
+    }
+
+    .side-nav-title {
+      display: flex;
+      flex-direction: column;
+      padding: $spacing-05;
+      border-bottom: 1px solid $border-subtle;
+      pointer-events: auto;
+      cursor: pointer;
+
+      &__prefix {
+        @include type-style("body-short-01");
+        color: $text-secondary;
+      }
+
+      &__name {
+        @include type-style("heading-02");
+        color: $text-primary;
+        margin-top: $spacing-02;
+      }
+    }
+
+    // Remove the left margin that the rail creates and add consistent padding on all sides
+    .content-area {
+      >div:not(.login-new-page) {
+        margin-left: 0 !important;
+      }
+    }
+  }
+}
+
+.cds--breadcrumb-item {
+  a {
+    @include type-style("body-compact-02");
+    color: $link-primary;
+  }
+
+  &>span {
+    @include type-style("body-compact-02");
+  }
+}
+
+//Page header global styles
+.c4p--page-header {
+  padding: 0 $spacing-05;
+
+  .c4p--page-header__content>.cds--css-grid {
+    max-inline-size: 100%;
+    padding-inline: 0;
+  }
+
+  .c4p--page-header__breadcrumb-bar>.cds--css-grid {
+    max-inline-size: 100%;
+  }
+
+  .c4p--page-header__tab-bar>.cds--css-grid {
+    max-inline-size: 100%;
+  }
+
+  .c4p--page-header__tab-bar>.cds--css-grid {
+    padding: 0 $spacing-05;
+  }
+
+  .c4p--page-header__breadcrumb-bar>.cds--css-grid {
+    padding: 0 $spacing-07;
+  }
+}
+
+.c4p--page-header__next .c4p--page-header__breadcrumb-bar-border {
+  margin: 0 -1rem;
+}
+
+.c4p--page-header__next .c4p--page-header__breadcrumb-bar .cds--css-grid .cds--css-grid-column {
+  margin: 0 !important;
+}
+
+.cds--definition-term {
+  border-block-end: unset !important;
+}
+
+@media (max-width: 41.98rem) {
+  .c4p--page-header__next .c4p--page-header__breadcrumb-wrapper .c4p--page-header-breadcrumb-overflow .cds--breadcrumb-item[data-fixed="true"] .cds--link {
+    inline-size: 100% !important;
+  }
+
+  .c4p--page-header__next .c4p--page-header__breadcrumb-wrapper .c4p--page-header-breadcrumb-overflow .cds--breadcrumb-item[data-fixed=true] {
+    max-inline-size: 45vw;
+  }
+
+}
+
+@media (max-width: 65.98rem) {
+  .c4p--page-header__next .c4p--page-header__breadcrumb-wrapper .c4p--page-header-breadcrumb-overflow .cds--breadcrumb-item[data-fixed="true"] .cds--link {
+    inline-size: 100% !important;
+  }
+}

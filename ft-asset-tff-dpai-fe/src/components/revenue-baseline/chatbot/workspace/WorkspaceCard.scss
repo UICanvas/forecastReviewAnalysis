@@ -1,0 +1,51 @@
+@use "@carbon/react/scss/spacing";
+@use "@carbon/react/scss/theme";
+
+.workspace-card {
+  margin: spacing.$spacing-05 0;
+  padding: spacing.$spacing-05;
+  background-color: theme.$background;
+  border: 1px solid theme.$border-subtle;
+  border-radius: 4px;
+
+  &__header {
+    margin-bottom: spacing.$spacing-04;
+  }
+
+  &__title {
+    margin: 0;
+    font-size: 1rem;
+    font-weight: 600;
+    color: theme.$text-primary;
+  }
+
+  &__body {
+    margin-bottom: spacing.$spacing-04;
+  }
+
+  &__workspace-id {
+    margin: 0 0 spacing.$spacing-02 0;
+    font-size: 0.875rem;
+    color: theme.$text-secondary;
+  }
+
+  &__created {
+    margin: 0;
+    font-size: 0.75rem;
+    color: theme.$text-secondary;
+  }
+
+  &__footer {
+    display: flex;
+    align-items: center;
+  }
+
+  &__link {
+    font-size: 0.875rem;
+    text-decoration: none;
+
+    &:hover {
+      text-decoration: underline;
+    }
+  }
+}

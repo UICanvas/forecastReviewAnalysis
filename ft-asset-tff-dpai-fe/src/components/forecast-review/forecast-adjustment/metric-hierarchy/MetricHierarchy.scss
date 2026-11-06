@@ -1,0 +1,316 @@
+@use "@carbon/react/scss/spacing" as *;
+@use "@carbon/react/scss/type" as *;
+@use "@carbon/react/scss/theme" as *;
+
+// All colours are expressed as Carbon CSS custom properties so they
+// automatically swap between the g10 (light) and g100 (dark) themes.
+
+.metrics-hierarchy {
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-05;
+
+  // ── Section details row (description | reset + content switcher) ──────
+  .mh-section-details {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: $spacing-05;
+  }
+
+  .mh-description {
+    @include type-style('body-short-01');
+    color: $text-secondary;
+    margin: 0;
+    flex: 1;
+  }
+
+  .mh-section-actions {
+    display: flex;
+    align-items: center;
+    gap: $spacing-03;
+    flex-shrink: 0;
+  }
+
+  .mh-reset-btn-wrapper {
+    padding: 0 $spacing-03;
+  }
+
+  // ── View switcher (icon-only, compact, border-outlined) ──────────────
+  .mh-view-switcher {
+    border: 1px solid $border-subtle;
+    border-radius: 4px;
+    overflow: hidden;
+    height: 32px;
+
+    // Each icon button
+    .cds--content-switcher-btn {
+      width: 34px;
+      height: 32px;
+      min-height: 32px;
+      padding: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      // kill Carbon's default bottom border on all states
+      border: none !important;
+      box-shadow: none !important;
+      background-color: var(--cds-background);
+
+      svg {
+        fill: $text-secondary;
+      }
+
+      &:hover {
+        background-color: var(--cds-layer-hover);
+
+        svg {
+          fill: $text-primary;
+        }
+      }
+
+      // Selected / active tab — dark fill, white icon (no blue accent line)
+      &.cds--content-switcher--selected {
+        background-color: $background-inverse;
+        border: none !important;
+        box-shadow: none !important;
+
+        svg {
+          fill: $icon-inverse;
+        }
+
+        &:hover {
+          background-color: $background-inverse;
+        }
+      }
+    }
+  }
+
+  // ── Toggle + Toggletip row ────────────────────────────────────────────
+  .mh-toggle-row {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: $spacing-03;
+    margin-bottom: 0.75rem;
+  }
+
+  .mh-toggle-label {
+    @include type-style("body-compact-01");
+    color: $text-primary;
+  }
+
+  // ── DataTable / TableContainer ────────────────────────────────────────
+  // Mirrors .fa-period-table in PeriodAndAmount for a consistent look.
+  .mh-table-container {
+    border: none;
+    // Carbon sets padding-block-start on TableContainer to leave room for a
+    // title — we have no title so remove it entirely.
+    padding-block-start: 0 !important;
+
+    .cds--table-toolbar {
+      overflow: visible;
+      padding-inline-end: 0;
+      border-bottom: none;
+      margin: 0;
+      padding-block-start: 0;
+      padding-block-end: 0;
+    }
+
+    .cds--toolbar-content {
+      justify-content: flex-end;
+      align-items: center;
+      gap: 0;
+      overflow: visible;
+      width: 100%;
+      padding: 0;
+      margin: 0;
+    }
+
+    .cds--toolbar-search-container-expandable {
+      inline-size: 3rem;
+    }
+
+    .cds--toolbar-search-container-expandable.cds--toolbar-search-container-active,
+    .cds--toolbar-search-container-expandable:focus-within {
+      inline-size: 15rem;
+    }   
+
+    .mh-toolbar__menu-btn {
+      flex: 0 0 auto;
+      margin: 0;
+    }
+
+    .mh-toolbar__menu-btn,
+    .mh-toolbar__menu-btn .cds--menu-button__trigger {
+      block-size: 2rem;
+      margin: 0;
+    }
+
+    td.cds--table-column-menu,
+    .cds--table-column-menu,
+    td {
+      overflow: hidden;
+      white-space: nowrap;
+      text-overflow: ellipsis;
+    }
+  }
+
+  // ── Resizable column header ───────────────────────────────────────────
+  // Matches .fa-th-resizable in PeriodAndAmount
+  .mh-th-resizable {
+    position: relative;
+    overflow: hidden;
+    user-select: none;
+
+    .cds--table-header-label {
+      display: flex;
+      align-items: center;
+      width: 100%;
+      overflow: hidden;
+    }
+
+    .mh-th-label {
+      flex: 1;
+      overflow: hidden;
+      white-space: nowrap;
+      text-overflow: ellipsis;
+    }
+  }
+
+  // ── Column resize drag handle ─────────────────────────────────────────
+  // Matches .fa-col-resize-handle in PeriodAndAmount
+  .mh-column-resizer {
+    position: absolute;
+    right: 0;
+    top: 0;
+    bottom: 0;
+    width: 4px;
+    cursor: col-resize;
+    background: transparent;
+    z-index: 2;
+
+    &:hover,
+    &:active {
+      background-color: $interactive;
+    }
+  }
+
+  // ── Reduce header and body row heights ───────────────────────────────
+  .mh-table-container .cds--data-table thead tr {
+    height: 2rem; // 32px — compact header
+  }
+
+  .mh-table-container .cds--data-table tbody tr {
+    height: 2.75rem; // 44px — one step below the lg (48px) default
+  }
+
+  // ── Depth-based row styling ───────────────────────────────────────────
+  .mh-tr--depth-0 .mh-metric-name--root {
+    color: $text-primary;
+    font-weight: 600;
+  }
+
+  // ── Metric cell (expander + name) ─────────────────────────────────────
+  .mh-metric-cell {
+    display: flex;
+    align-items: center;
+    gap: $spacing-02;
+  }
+
+  .mh-metric-name {
+    @include type-style("body-compact-01");
+    color: $text-secondary;
+  }
+
+  // Placeholder to keep alignment when there is no expander button
+  .mh-expander-placeholder {
+    display: inline-block;
+    width: 24px;
+    flex-shrink: 0;
+  }
+
+  // ── Expand / collapse button ──────────────────────────────────────────
+  .mh-expander {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 24px;
+    height: 24px;
+    flex-shrink: 0;
+    background: none;
+    border: none;
+    cursor: pointer;
+    color: $text-primary;
+    padding: 0;
+
+    svg {
+      fill: currentColor;
+      flex-shrink: 0;
+    }
+
+    &:hover {
+      background-color: var(--cds-layer-hover-01);
+    }
+
+    &:focus-visible {
+      outline: 2px solid $focus;
+      outline-offset: -2px;
+    }
+  }
+
+  // ── Current-share cell ────────────────────────────────────────────────
+  .mh-td--current-share {
+    color: $text-secondary;
+  }
+
+  // ── Plain value (depth-0 cells — no stepper) ──────────────────────────
+  .mh-plain-value {
+    @include type-style("body-compact-01");
+    color: $text-secondary;
+  }
+
+  // ── NumberInput wrapper — exactly mirrors fa-amount-cell in PeriodAndAmount ──
+  // Only width: 100% on the outermost Carbon wrapper is needed; everything else
+  // is handled by Carbon DataTable's own styles, matching PeriodAndAmount exactly.
+  .mh-input-cell {
+    .cds--number-input-wrapper {
+      width: 100%;
+    }
+  }
+
+  // ── Inline deviation notification (auto-balance OFF) ─────────────────
+  .mh-error-notification {
+    width: 100%;
+    max-width: 100%;
+    margin-bottom: 0.65rem;
+
+    // Override Carbon's default fixed max-width on the inner wrapper
+    .cds--inline-notification {
+      max-width: 100%;
+      width: 100%;
+    }
+
+    // On very small screens stack the text under the icon neatly
+    @media (max-width: 479px) {
+      .cds--inline-notification__text-wrapper {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+      .cds--inline-notification__subtitle {
+        margin-inline-start: 0;
+        margin-top: $spacing-02;
+        word-break: break-word;
+      }
+    }
+  }
+
+  // ── Empty / no-data state ─────────────────────────────────────────────
+  .mh-empty-cell {
+    @include type-style("body-short-01");
+    color: $text-secondary;
+    text-align: center;
+    padding: $spacing-07 $spacing-05;
+  }
+}

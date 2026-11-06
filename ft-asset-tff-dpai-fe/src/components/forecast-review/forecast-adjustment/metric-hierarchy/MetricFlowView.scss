@@ -1,0 +1,626 @@
+@use '@carbon/react/scss/spacing' as *;
+@use '@carbon/react/scss/type' as *;
+@use '@carbon/react/scss/theme' as *;
+
+// All colours are expressed as Carbon CSS custom properties so they
+// automatically swap between the g10 (light) and g100 (dark) themes.
+//
+// Key token mapping (dark → light in parentheses):
+//   Canvas bg          var(--cds-background)        (#161616 → #ffffff)
+//   Dot grid           var(--cds-layer-02)          (#393939 → #e0e0e0)
+//   Node bg            var(--cds-layer-01)          (#262626 → #f4f4f4)
+//   Node border        $interactive / $link-primary (#0f62fe → #0f62fe, same)
+//   Icon block bg      $interactive                 (#0f62fe → #0f62fe)
+//   Primary text       var(--cds-text-primary)      (#f4f4f4 → #161616)
+//   Secondary text     var(--cds-text-secondary)    (#c6c6c6 → #525252)
+//   Edge/connector     var(--cds-border-subtle)     (#525252 → #c6c6c6)
+//   Zoom control bg    var(--cds-layer-01)          (#262626 → #f4f4f4)
+//   Modal container    var(--cds-layer-01)          (#262626 → #f4f4f4)
+//   Modal header bg    var(--cds-layer-02)          (#393939 → #e0e0e0)
+//   Field bg           var(--cds-field-01)          (#3d3d3d → #f4f4f4)
+
+// ─── Canvas ───────────────────────────────────────────────────────────────────
+
+.flow-canvas {
+  position: relative;
+  width: 100%;
+  height: 440px;
+  background-color: var(--cds-background);
+  overflow: hidden;
+  border: 1px solid $border-subtle;
+  user-select: none;
+  // Isolate the canvas stacking context so it sits below Carbon's modal overlay.
+  isolation: isolate;
+  z-index: 0;
+
+  // When this element is the fullscreen root, `position:fixed` children (the
+  // Carbon modal overlay) are scoped to it — allow them to overflow the canvas
+  // bounds so the backdrop and container can cover the full screen.
+  &:fullscreen {
+    overflow: visible;
+    height: 100%;
+  }
+
+  // Dot grid dots
+  .flow-dot {
+    fill: var(--cds-layer-02);
+  }
+
+  &__bg {
+    z-index: 0;
+  }
+
+  &__svg {
+    position: absolute;
+    top: 0;
+    left: 0;
+    z-index: 1;
+  }
+}
+
+// ─── Edges (right-angle orthogonal connectors) ────────────────────────────────
+
+.flow-edge {
+  stroke: var(--cds-border-subtle);
+  stroke-width: 1;
+  fill: none;
+}
+
+// ─── Nodes ────────────────────────────────────────────────────────────────────
+
+.flow-node {
+  // Cursor is set inline on the <g> element per-node (pointer for editable, default for root)
+  cursor: pointer;
+
+  &:focus {
+    outline: none;
+  }
+
+  // foreignObject wrapper — centres Carbon icon inside the colour block
+  &__icon-wrap {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 48px;
+    height: 48px;
+    pointer-events: none; // decorative only — the whole node <g> is the click target
+
+    svg {
+      flex-shrink: 0;
+    }
+  }
+
+  // Read-only root node: no pointer cursor, no hover highlight
+  &--readonly {
+    cursor: default !important;
+
+    &:hover .flow-node__bg {
+      fill: var(--cds-layer-01); // keep the same background — no hover tint
+    }
+  }
+
+  // Node label — IBM Plex Sans SemiBold 14/18
+  &__name {
+    font-family: 'IBM Plex Sans', sans-serif;
+    font-size: 14px;
+    font-weight: 600;
+    letter-spacing: 0.16px;
+    // fill is set inline (changes on selection)
+  }
+
+  // Subtitle USD amount — IBM Plex Sans Regular 14/18
+  &__subtitle-value {
+    font-family: 'IBM Plex Sans', sans-serif;
+    font-size: 14px;
+    font-weight: 400;
+    letter-spacing: 0.16px;
+  }
+
+  // Subtitle percentage — IBM Plex Sans Regular 14/18
+  &__subtitle-pct {
+    font-family: 'IBM Plex Sans', sans-serif;
+    font-size: 14px;
+    font-weight: 400;
+    letter-spacing: 0.16px;
+  }
+
+  // Selection ring — focus-colour glow around the node
+  &__selection-ring {
+    stroke: $focus;
+    stroke-width: 2;
+  }
+
+  // Hover: lighten node background using hover layer token (non-root only)
+  &:not(.flow-node--readonly):hover .flow-node__bg {
+    fill: var(--cds-layer-hover-01);
+  }
+
+  // Active/selected state — border colour is already injected inline on the rect
+  &--selected {
+    .flow-node__bg {
+      // handled inline
+    }
+  }
+}
+
+// ─── Zoom controls overlay ────────────────────────────────────────────────────
+
+.flow-zoom-controls {
+  position: absolute;
+  right: 12px;
+  top: 12px;
+  z-index: 10;
+  display: flex;
+  flex-direction: column;
+  border: 1px solid $border-subtle;
+  border-radius: 4px;
+  overflow: hidden;
+  background-color: var(--cds-layer-01);
+}
+
+.flow-zoom-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  background: none;
+  border: none;
+  border-bottom: 1px solid $border-subtle;
+  cursor: pointer;
+  color: $text-secondary;
+  padding: 0;
+
+  svg {
+    fill: $text-secondary;
+  }
+
+  &:last-child {
+    border-bottom: none;
+  }
+
+  &:hover {
+    background-color: var(--cds-layer-hover-01);
+
+    svg {
+      fill: $text-primary;
+    }
+  }
+
+  &:focus-visible {
+    outline: 2px solid $focus;
+    outline-offset: -2px;
+  }
+}
+
+// ─── Adjust Metrics Modal ─────────────────────────────────────────────────────
+
+// Overrides for the Carbon Modal container — all tokens adapt to active theme
+.flow-adjust-modal.cds--modal {
+  // Modal container — layer-01 adapts: #262626 (dark) / #f4f4f4 (light)
+  .cds--modal-container {
+    background-color: var(--cds-layer-01);
+    color: $text-primary;
+  }
+
+  // Header: slightly elevated layer so it reads as a distinct band
+  // Use flex-column so we can reorder heading above label via `order`
+  .cds--modal-header {
+    background-color: var(--cds-layer-02);
+    padding: 1rem 1.5rem 1.25rem;
+    border-bottom: 1px solid $border-subtle;
+    margin-bottom: 0;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .cds--modal-header__heading {
+    color: $text-primary;
+    font-size: 1.25rem;
+    font-weight: 400;
+    line-height: 1.4;
+    // Heading renders second in the DOM (after label) but must appear first
+    order: 1;
+    margin-bottom: 0.5rem;
+  }
+
+  // Description rendered via modalLabel — visually below the heading
+  .cds--modal-header__label {
+    order: 2;
+    font-size: 0.875rem;
+    font-weight: 400;
+    line-height: 1.5;
+    color: $text-secondary;
+    text-transform: none;
+    letter-spacing: normal;
+    margin-bottom: 0;
+  }
+
+  // Close ✕ button
+  .cds--modal-close {
+    background-color: transparent;
+
+    svg {
+      fill: $text-secondary;
+    }
+
+    &:hover {
+      background-color: var(--cds-layer-hover-02);
+
+      svg {
+        fill: $text-primary;
+      }
+    }
+  }
+
+  // Scrollable body — sits on layer-01
+  .cds--modal-content {
+    background-color: var(--cds-layer-01);
+    padding: 1.25rem 1.5rem 1.5rem;
+    overflow-y: auto;
+    box-shadow: none !important;
+
+    // Carbon injects a pseudo-element gradient above the footer when scrollable
+    &::after {
+      display: none !important;
+    }
+  }
+
+  // Carbon applies a mask-image fade-to-transparent on .cds--modal-scroll-content
+  // that makes the bottom ~80 px of the body black — remove it entirely
+  .cds--modal-scroll-content {
+    mask-image: none !important;
+  }
+
+  // Footer: two equal-width buttons, flush edge-to-edge, no rounding
+  .cds--modal-footer {
+    background-color: var(--cds-layer-01);
+    border-top: 1px solid $border-subtle;
+    box-shadow: none !important;
+    padding: 0;
+    display: flex;
+    gap: 0;
+
+    // Both buttons share the full footer width equally, flush with no gaps
+    .cds--btn {
+      flex: 1;
+      max-width: 50%;
+      min-height: 4rem;
+      height: 4rem;
+      font-size: 0.875rem;
+      font-weight: 400;
+      letter-spacing: 0.16px;
+      border-radius: 0;
+      border: none;
+      padding-inline: 1rem;
+      justify-content: flex-start;
+      align-items: center;
+    }
+
+    // Cancel — dark neutral surface, primary text
+    .cds--btn--secondary {
+      background-color: var(--cds-layer-02);
+      color: $text-primary;
+      border-right: 1px solid $border-subtle;
+
+      &:hover {
+        background-color: var(--cds-layer-hover-02);
+        color: $text-primary;
+      }
+
+      &:focus {
+        box-shadow: none;
+        outline: 2px solid $focus;
+        outline-offset: -2px;
+      }
+    }
+
+    // Apply — IBM Blue primary, white text
+    .cds--btn--primary {
+      background-color: var(--cds-button-primary);
+      color: $text-on-color;
+
+      &:hover {
+        background-color: var(--cds-button-primary-hover);
+        color: $text-on-color;
+      }
+
+      &:focus {
+        box-shadow: none;
+        outline: 2px solid $focus;
+        outline-offset: -2px;
+      }
+    }
+  }
+
+  // ── RadioButtonGroup: hide Carbon's own <legend> (we render our own label) ──
+  .cds--radio-button-group {
+    legend {
+      display: none !important;
+    }
+  }
+
+  // Radio label text — primary text so it's legible on both themes
+  .cds--radio-button__label-text {
+    color: $text-primary;
+  }
+
+  // Unchecked radio circle — secondary border, transparent fill
+  .cds--radio-button__appearance {
+    border-color: $text-secondary;
+    background-color: transparent;
+  }
+
+  // Checked radio circle — primary fill dot
+  .cds--radio-button:checked + .cds--radio-button__label {
+    .cds--radio-button__appearance {
+      border-color: $interactive;
+
+      &::before {
+        background-color: $interactive;
+      }
+    }
+  }
+
+  // ── Toggle ──────────────────────────────────────────────────────────────────
+
+  // Suppress Carbon's auto-generated wrapper label; we render our own <span>
+  .cds--toggle__label {
+    display: flex;
+    align-items: center;
+    gap: 0;
+    margin: 0;
+  }
+
+  .cds--toggle__label-text {
+    display: none !important;
+  }
+
+  .cds--toggle__appearance {
+    margin: 0;
+  }
+
+  // OFF track — neutral grey  (dark: #6f6f6f  light: #8d8d8d)
+  .cds--toggle__switch {
+    background-color: $toggle-off;
+  }
+
+  // ON track — success green adapts per theme
+  .cds--toggle__switch--checked {
+    background-color: $support-success;
+  }
+
+  // Small helper/label text inside inputs
+  .cds--label {
+    color: $text-secondary;
+    font-size: 0.75rem;
+  }
+
+  // ── NumberInput ─────────────────────────────────────────────────────────────
+
+  // Input field — layer-01 adapts: #262626 (dark) / #f4f4f4 (light)
+  .cds--number input[type='number'] {
+    background-color: var(--cds-field-02);
+    color: $text-primary;
+    border-bottom: 1px solid $border-subtle;
+    font-size: 0.875rem;
+
+    // Suppress the default per-input outline — the wrapper handles the full ring
+    &:focus {
+      outline: none;
+    }
+  }
+
+  // Focus ring on the full input wrapper (input + step buttons).
+  // outline-offset: 0 draws the ring flush outside the wrapper boundary so it
+  // is not painted over by the absolutely-positioned ─ / + control buttons
+  // that sit on top of the right edge when offset is negative (inset).
+  .cds--number__input-wrapper:focus-within {
+    outline: 2px solid $focus;
+    outline-offset: 0;
+  }
+
+  // ─ and + control buttons beside the input
+  .cds--number__control-btn {
+    background-color: var(--cds-field-02);
+    border-bottom: 1px solid $border-subtle;
+    color: $text-primary;
+
+    svg {
+      fill: $text-primary;
+    }
+
+    &:hover {
+      background-color: var(--cds-field-hover);
+    }
+  }
+
+  // When invalid: extend the red outline to the ─ / + control buttons so the
+  // entire input row reads as one invalid unit.
+  // Uses the same sibling-combinator pattern as Carbon's own invalid rules.
+  .cds--number input[type='number'][data-invalid]
+    ~ .cds--number__controls
+    .cds--number__control-btn {
+    border-top: 2px solid $support-error;
+    border-bottom: 2px solid $support-error;
+
+    &:last-of-type {
+      border-right: 2px solid $support-error;
+    }
+  }
+
+  // Carbon adds top+bottom focus-colour borders on the control buttons when the
+  // input is focused (its sibling-selector rule). These create a visible double
+  // border around the ─ / + area because our wrapper ring already covers the
+  // whole component. Reset them to transparent so only the wrapper ring shows.
+  .cds--number input[type='number']:focus
+    ~ .cds--number__controls
+    .cds--number__control-btn {
+    border-color: transparent;
+  }
+}
+
+// ── BEM content blocks inside the modal ──────────────────────────────────────
+
+.flow-adjust-modal {
+
+  // ── "Adjust in" section — flat, no box, no background ───────────────────
+  &__adjust-in-box {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    margin-bottom: 1rem;
+    // No border, no background, no padding — flush with modal body
+  }
+
+  // "Adjust in" label — same style as a Carbon field label
+  &__adjust-in-label {
+    font-size: 0.75rem;
+    font-weight: 400;
+    color: $text-secondary;
+    line-height: 1.4;
+  }
+
+  // RadioButtonGroup wrapper — horizontal layout, reset Carbon margins
+  &__radio-group {
+    fieldset {
+      padding: 0;
+      border: none;
+      margin: 0;
+    }
+
+    .cds--radio-button-wrapper {
+      margin: 0;
+
+      + .cds--radio-button-wrapper {
+        margin-left: 1.25rem;
+      }
+    }
+  }
+
+  // ── Toggle row ──────────────────────────────────────────────────────────
+  // Layout: [toggle switch] [label text] [ⓘ toggletip]
+  &__toggle-row {
+    display: flex;
+    align-items: center;
+    margin-bottom: 1.25rem;
+  }
+
+  // Label text next to the toggle
+  &__toggle-label {
+    font-size: 0.875rem;
+    color: $text-primary;
+    line-height: 1.4;
+    margin-right: 0.65rem;
+  }
+
+  // ── Metric rows list ────────────────────────────────────────────────────
+  &__metrics {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+  }
+
+  // Single metric card: [label row] → [NumberInput] → [share label]
+  &__metric-row {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+
+    // Focused (clicked) node: bold metric name only — no box or border
+    &--focused {
+      .flow-adjust-modal__metric-name {
+        color: $text-primary;
+        font-weight: 600;
+      }
+    }
+  }
+
+  // Metric name + ⓘ icon on one line
+  &__metric-header {
+    display: flex;
+    align-items: center;
+    gap: 0.375rem;
+    margin-bottom: 0.375rem;
+  }
+
+  // Metric name — secondary text colour (muted), same weight as body
+  &__metric-name {
+    font-size: 0.875rem;
+    font-weight: 400;
+    color: $text-secondary;
+  }
+
+  // Full-width NumberInput wrapper — stretches input + controls edge-to-edge
+  &__number-input {
+    width: 100%;
+    margin-bottom: 0.375rem;
+
+    .cds--number,
+    .cds--number__input-wrapper {
+      width: 100%;
+    }
+
+    input[type='number'] {
+      width: 100%;
+      max-width: 100%;
+    }
+  }
+
+  // "50% of total" line below each input — amount mode
+  //   bold percentage → primary text
+  //   "of total" suffix → secondary/muted text
+  &__share-label {
+    font-size: 0.875rem;
+    color: $text-secondary;
+    margin: 0;
+    line-height: 1.4;
+
+    strong {
+      font-weight: 600;
+      color: $text-primary;
+    }
+  }
+
+  // "50,000 USD Computed amount" line below each input — percentage mode
+  //   bold amount+currency → primary text
+  //   "Computed amount" suffix → secondary/muted text
+  &__computed-label {
+    font-size: 0.875rem;
+    color: $text-secondary;
+    margin: 0;
+    line-height: 1.4;
+
+    strong {
+      font-weight: 600;
+      color: $text-primary;
+    }
+  }
+
+  // ── Inline deviation notification (auto-balance OFF) ─────────────────
+  &__error-notification {
+    width: 100%;
+    max-width: 100%;
+    margin-bottom: $spacing-05;
+
+    // Override Carbon's default fixed max-width on the inner wrapper
+    .cds--inline-notification {
+      max-width: 100%;
+      width: 100%;
+    }
+
+    // On very small screens stack the text under the icon neatly
+    @media (max-width: 479px) {
+      .cds--inline-notification__text-wrapper {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+      .cds--inline-notification__subtitle {
+        margin-inline-start: 0;
+        margin-top: $spacing-02;
+        word-break: break-word;
+      }
+    }
+  }
+}

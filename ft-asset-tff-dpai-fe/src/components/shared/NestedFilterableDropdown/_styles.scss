@@ -1,0 +1,218 @@
+@use '@carbon/react/scss/theme';
+@use '@carbon/react/scss/type';
+
+.cpc--nested-filterable-dropdown {
+  .cds--text-input {
+    border: 0;
+    outline: 0;
+    padding: 0;
+    width: calc(100% - 1.875rem);
+
+    &:focus {
+      outline: none;
+    }
+
+    &::placeholder {
+      color: theme.$text-helper;
+    }
+
+    &::-ms-clear {
+      display: none;
+    }
+  }
+
+  .cds--list-box__field {
+    height: 100%;
+    padding: 0 2rem 0 1rem !important;
+
+    .cds--list-box__menu-icon {
+      top: 0.5rem;
+    }
+  }
+
+  // Size variants - align with Carbon's standard sizes
+  &.cds--list-box--sm {
+    .cds--list-box__field {
+      height: 2rem; // 32px
+      
+      .cds--list-box__menu-icon {
+        top: 0.375rem;
+      }
+    }
+
+    .cds--text-input {
+      height: 2rem; // 32px
+      font-size: 0.875rem; // 14px
+    }
+  }
+
+  &.cds--list-box--md {
+    .cds--list-box__field {
+      height: 2.5rem; // 40px
+
+      .cds--list-box__menu-icon {
+        top: 0.625rem;
+      }
+    }
+
+    .cds--text-input {
+      height: 2.5rem; // 40px
+    }
+  }
+
+  &.cds--list-box--lg {
+    .cds--list-box__field {
+      height: 3rem; // 48px
+      
+      .cds--list-box__menu-icon {
+        top: 0.75rem;
+      }
+    }
+
+    .cds--text-input {
+      height: 3rem; // 48px
+      font-size: 1rem; // 16px
+    }
+  }
+
+  .cds--list-box__menu {
+    box-shadow: 0 2px 6px rgb(0 0 0 / 20%);
+    max-height: 25rem;
+    min-width: 100%;
+    width: max-content;
+    max-width: 500px;
+
+    .cds--group-item {
+      &:not(:first-child) {
+        padding-top: 0.25rem;
+      }
+
+      .cds--group-label {
+        @include type.type-style(heading-compact-01);
+
+        display: block;
+        letter-spacing: 0.2px;
+        line-height: 1.5rem;
+        margin: 0.5rem 1rem;
+      }
+    }
+
+    .cds--list-box__menu-item {
+      height: 2.5rem; // match listbox field height (md = 40px)
+      .cds--checkbox-wrapper {
+        flex: 1 1 auto;
+        width: 100%;
+        max-width: none;
+        min-width: 0;
+      }
+
+      .cds--checkbox-wrapper label {
+        align-items: flex-start;
+        display: flex;
+        padding-top: 0;
+      }
+
+      .cds--checkbox-wrapper .cds--checkbox-label-text {
+        padding: 0;
+        width: auto;
+        max-width: none;
+        flex: 1 1 auto;
+        min-width: 0;
+      }
+
+      .cds--checkbox-wrapper .cds--list-box__menu-icon {
+        top: 0;
+      }
+
+      .cds--list-box__menu-item__option {
+        align-items: flex-start;
+        display: flex;
+        margin-bottom: 0;
+        margin-top: 0;
+        max-width: none;
+        width: 100%;
+        padding: 0.5rem 1.5rem 0.5rem 0;
+      }
+
+      .cds--list-box__menu-item--single {
+        align-items: center;
+        display: flex;
+        justify-content: space-between;
+        line-height: 1.5rem;
+      }
+
+      .cds--list-box__menu-item__label {
+        overflow: visible;
+        text-overflow: clip;
+        white-space: normal;
+        word-wrap: break-word;
+      }
+
+      .cds--tag {
+        margin: 0 0 0 0.25rem;
+        white-space: nowrap;
+      }
+
+      &--checkmark {
+        position: absolute;
+        right: 1rem;
+      }
+
+      &--active {
+        background-color: theme.$background-selected-hover;
+        border-bottom-color: theme.$layer-accent-hover-01;
+      }
+    }
+  }
+
+  .cds--list-box__selection--multi {
+    background-color: theme.$icon-primary;
+
+    svg {
+      padding: 0 0.175rem;
+
+      &:hover {
+        background-color: theme.$icon-primary;
+      }
+    }
+
+    &:focus svg {
+      border-radius: 50%;
+      box-shadow: inset 0 0 0 2px #fff;
+    }
+
+    ~ .cds--text-input {
+      width: calc(100% - 5.25rem);
+
+      &:placeholder-shown {
+        text-overflow: ellipsis;
+      }
+    }
+  }
+
+  .cds--tooltip__label,
+  .cds--tooltip__trigger {
+    display: block;
+    font-size: 0.875rem;
+    margin: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  &.cds--list-box--disabled .cds--list-box__selection--multi {
+    background-color: theme.$text-disabled;
+    pointer-events: none;
+  }
+
+  &--focus {
+    .cds--list-box__field {
+      outline: 2px solid theme.$focus;
+      outline-offset: -2px;
+    }
+  }
+
+  &--expandable {
+    @include type.type-style(heading-compact-01);
+  }
+}

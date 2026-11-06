@@ -1,0 +1,239 @@
+@use "@carbon/react/scss/spacing" as *;
+@use "@carbon/react/scss/theme" as *;
+@use "@carbon/react/scss/type" as *;
+
+.card-carousel-container {
+  width: 100%;
+  padding: $spacing-05;
+  background-color: $background;
+  border-radius: 8px;
+}
+
+// Top navigation row — no bottom border, arrows are bare icon buttons
+.carousel-nav-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: $spacing-04;
+}
+
+.carousel-nav-controls {
+  display: flex;
+  align-items: center;
+  gap: $spacing-03;
+}
+
+.carousel-action-controls {
+  display: flex;
+  align-items: center;
+  gap: $spacing-03;
+}
+
+.carousel-skip-btn {
+  min-inline-size: auto;
+}
+
+// Question section
+.carousel-question-section {
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-02;
+  margin-bottom: $spacing-05;
+}
+
+.carousel-title {
+  @include type-style("heading-02");
+  font-weight: 700;
+  color: $text-primary;
+  margin: 0;
+}
+
+.carousel-subtitle {
+  @include type-style("label-01");
+  color: $text-secondary;
+  margin: 0;
+  font-weight: 400;
+}
+
+.carousel-description {
+  @include type-style("label-01");
+  color: $text-secondary;
+  margin: 0;
+  font-weight: 400;
+}
+
+.carousel-summary__answer-item--skipped {
+  color: $text-secondary;
+  font-style: italic;
+}
+
+// Bare icon-only nav buttons — no border, no background box
+.carousel-nav-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: $spacing-07;
+  height: $spacing-07;
+  padding: 0;
+  background-color: transparent;
+  border: none;
+  color: $icon-primary;
+  cursor: pointer;
+
+  &:hover:not(:disabled) {
+    color: $text-primary;
+  }
+
+  &:disabled {
+    opacity: 0.3;
+    cursor: not-allowed;
+  }
+
+  svg {
+    fill: currentColor;
+  }
+}
+
+.carousel-page-indicator {
+  @include type-style("label-01");
+  color: $text-primary;
+  min-width: $spacing-07;
+  text-align: center;
+}
+
+.carousel-body {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+
+.carousel-description {
+  @include type-style("body-long-01");
+  color: $text-primary;
+}
+
+// Options panel — transparent, no padding, rows separated by border-bottom
+.carousel-card-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  padding: 0;
+  background-color: transparent;
+}
+
+.carousel-card-panel__description {
+  @include type-style("body-short-01");
+  color: $text-secondary;
+}
+
+.carousel-radio-group,
+.carousel-checkboxes {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  border: none;
+}
+
+// Each option row: full-width, no card box, separated by bottom border only
+.carousel-option-card {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  padding: $spacing-04 $spacing-03;
+  background-color: transparent;
+  border: none;
+  border-bottom: 1px solid $border-subtle;
+  border-radius: 0;
+
+  &:last-child,
+  &:last-of-type {
+    border-bottom: none;
+  }
+}
+
+.carousel-option-card__meta {
+  @include type-style("helper-text-01");
+  color: $text-secondary;
+  text-transform: capitalize;
+  padding-left: $spacing-06;
+}
+
+.carousel-summary {
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-04;
+}
+
+.carousel-summary__eyebrow {
+  @include type-style("label-01");
+  color: $text-secondary;
+  text-transform: uppercase;
+}
+
+.carousel-summary__qa-list {
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-05;
+}
+
+.carousel-summary__qa-item {
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-03;
+  padding-bottom: $spacing-04;
+  border-bottom: 1px solid $border-subtle;
+}
+
+.carousel-summary__qa-item:last-child {
+  padding-bottom: 0;
+  border-bottom: none;
+}
+
+.carousel-summary__question {
+  @include type-style("heading-01");
+  color: $text-primary;
+}
+
+.carousel-summary__answer {
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-02;
+}
+
+.carousel-summary__answer-item {
+  @include type-style("body-long-01");
+  color: $text-primary;
+}
+
+:global {
+  .card-carousel-container {
+    .cds--radio-button-group {
+      display: flex;
+      flex-direction: column;
+      gap: 0;
+    }
+
+    .cds--radio-button-wrapper {
+      width: 100%;
+      pointer-events: auto;
+      cursor: pointer;
+    }
+
+    .cds--checkbox-wrapper {
+      pointer-events: auto;
+      cursor: pointer;
+    }
+
+    .cds--radio-button__label,
+    .cds--checkbox-label {
+      cursor: pointer;
+      pointer-events: auto;
+    }
+  }
+}
+
+// Made with Bob

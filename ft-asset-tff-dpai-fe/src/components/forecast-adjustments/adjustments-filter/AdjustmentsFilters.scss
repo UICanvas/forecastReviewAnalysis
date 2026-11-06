@@ -1,0 +1,117 @@
+@use '@carbon/react/scss/spacing' as *;
+@use '@carbon/react/scss/type' as *;
+@use '@carbon/react/scss/theme' as *;
+
+.adj-filters-component {
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-05;
+
+  .adj-flyout-filter-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: $spacing-05;
+  }
+
+  .adj-flyout-divider {
+    border: none;
+    border-top: 1px solid $layer-active-02;
+    margin: 0;
+  }
+
+  .adj-flyout-dimensions-heading {
+    @include type-style('heading-compact-01');
+    color: $text-secondary;
+    margin: 0;
+  }
+
+  .adj-flyout-dimensions-row {
+    .custom-nested-filterable-container {
+      display: flex;
+      flex-wrap: wrap;
+      gap: $spacing-05;
+
+      .nested-filterable-wrapper {
+        flex: 0 0 calc(50% - ($spacing-05 / 2));
+        min-width: 180px;
+        max-width: calc(50% - ($spacing-05 / 2));
+
+        // Force the list-box trigger to exactly match Carbon Dropdown md (2.5rem)
+        .cds--list-box {
+          block-size: 2.5rem;
+          overflow: visible;
+        }
+      }
+    }
+  }
+
+  // Skeleton states
+  .adj-filters-skeleton-dimensions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: $spacing-05;
+  }
+
+  .adj-filters-skeleton-dropdown {
+    display: flex;
+    flex-direction: column;
+    gap: $spacing-02;
+    flex: 0 0 calc(50% - ($spacing-05 / 2));
+    min-width: 180px;
+
+    .cds--skeleton-text {
+      margin-bottom: 0;
+    }
+
+    .adj-dropdown-skeleton {
+      width: 100%;
+      height: 2rem;
+    }
+  }
+
+  @media (max-width: 768px) {
+    .adj-flyout-filter-row {
+      grid-template-columns: 1fr;
+    }
+
+    .adj-flyout-dimensions-row .custom-nested-filterable-container .nested-filterable-wrapper {
+      min-width: 100% !important;
+      flex: 0 0 100%;
+      max-width: 100%;
+    }
+
+    .adj-filters-skeleton-dropdown {
+      flex: 0 0 100%;
+      min-width: unset;
+    }
+  }
+
+  // Mobile — single column, full width for all controls
+  @media (max-width: 426px) {
+    .adj-flyout-filter-row {
+      grid-template-columns: 1fr;
+    }
+
+    .adj-flyout-dimensions-row {
+      .custom-nested-filterable-container {
+        display: flex;
+        gap: $spacing-05;
+        flex-flow: column;
+        width: 100%;
+
+        .nested-filterable-wrapper {
+          flex: unset;
+          min-width: unset;
+          max-width: unset;
+          width: 100%;
+        }
+      }
+    }
+
+    .adj-filters-skeleton-dropdown {
+      flex: unset;
+      min-width: unset;
+      width: 100%;
+    }
+  }
+}

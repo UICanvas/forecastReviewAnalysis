@@ -1,0 +1,50 @@
+# Source — only the pre-built dist/ and nginx.conf are copied into the image.
+node_modules
+src
+public
+index.html
+vite.config.ts
+tsconfig*.json
+package*.json
+eslint.config.js
+
+# Build output that is NOT the dist we want
+build
+
+# Environment files
+.env*
+
+# IDE / OS
+.vscode
+.idea
+*.swp
+*.swo
+*~
+.DS_Store
+Thumbs.db
+
+# Git
+.git
+.gitignore
+
+# Docker
+Dockerfile
+.dockerignore
+docker-compose.yml
+
+# Documentation
+README.md
+docs
+
+# Kubernetes / Helm
+helm
+k8s
+
+# CI/CD
+.github
+.gitlab-ci.yml
+
+# Misc
+*.log
+npm-debug.log*
+.cache

@@ -1,0 +1,26 @@
+@use '@carbon/react/scss/spacing' as *;
+@use '@carbon/react/scss/type' as *;
+@use '@carbon/react/scss/theme' as *;
+
+.cds--menu-item {
+    width: 100% !important;
+}
+
+.coming-soon {
+    font-style: italic;
+    color: $text-placeholder;
+    font-size: 12px;
+    margin: 1rem 0;
+}
+
+
+.info-modal-component {
+    .cds--modal-container {
+        max-width: 600px;
+        margin: 0 auto;
+
+        .cds--modal-content {
+            padding-bottom: 1rem;
+        }
+    }
+}

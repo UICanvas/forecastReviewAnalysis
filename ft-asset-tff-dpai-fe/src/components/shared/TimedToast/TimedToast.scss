@@ -1,0 +1,38 @@
+@use '@carbon/react/scss/spacing' as *;
+@use '@carbon/react/scss/theme' as *;
+@use '@carbon/react/scss/type' as *;
+
+.timed-toast-wrapper {
+  position: relative;
+  margin-bottom: $spacing-03;
+
+  .cds--actionable-notification {
+    margin-bottom: 0;
+  }
+
+  .timed-toast-progress {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 4px;
+    background-color: $layer-accent;
+    overflow: hidden;
+  }
+
+  .timed-toast-progress-bar {
+    height: 100%;
+    background-color: $interactive;
+    transition: width 1s linear;
+  }
+
+  .timed-toast-primary-action {
+    .cds--btn--tertiary {
+      background-color: #0f62fe !important;
+
+      &:hover {
+        background-color: #0353e9;
+      }
+    }
+  }
+}

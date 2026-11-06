@@ -1,0 +1,401 @@
+
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<title>Growth Behaviours – IBM Touchless Forecasting FE</title>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, "Segoe UI", system-ui, sans-serif;
+    font-size: 14px; line-height: 1.65;
+    color: #1f2328; background: #fff;
+    padding: 36px 16px 56px;
+  }
+  .page { max-width: 780px; margin: 0 auto; }
+
+  /* Header */
+  .doc-header { margin-bottom: 32px; }
+  .doc-header h1 { font-size: 21px; font-weight: 700; color: #1f2328; margin-bottom: 6px; }
+  .doc-header .meta { font-size: 12px; color: #57606a; }
+
+  /* Behaviour section */
+  .behaviour { margin-bottom: 40px; }
+  .behaviour-title {
+    display: flex; align-items: center; gap: 10px;
+    font-size: 16px; font-weight: 700;
+    border-bottom: 2px solid #e5e7eb;
+    padding-bottom: 8px; margin-bottom: 16px;
+  }
+  .behaviour-badge {
+    display: inline-block;
+    padding: 2px 12px; border-radius: 20px;
+    font-size: 12px; font-weight: 600;
+    text-transform: uppercase; letter-spacing: 0.05em;
+  }
+  .badge-courageous  { background: #fef3c7; color: #92400e; border: 1px solid #fde68a; }
+  .badge-outcome     { background: #eff6ff; color: #1e40af; border: 1px solid #bfdbfe; }
+  .badge-resourceful { background: #f0fdf4; color: #166534; border: 1px solid #bbf7d0; }
+  .badge-growth      { background: #f5f3ff; color: #5b21b6; border: 1px solid #ddd6fe; }
+
+  /* Evidence cards */
+  .evidence-block {
+    background: #f7f8fa;
+    border: 1px solid #e5e7eb;
+    border-left: 4px solid #e5e7eb;
+    border-radius: 0 6px 6px 0;
+    padding: 14px 16px;
+    margin-bottom: 12px;
+  }
+  .evidence-block.courageous  { border-left-color: #f59e0b; }
+  .evidence-block.outcome     { border-left-color: #3b82f6; }
+  .evidence-block.resourceful { border-left-color: #22c55e; }
+  .evidence-block.growth      { border-left-color: #7c3aed; }
+
+  .evidence-block h3 {
+    font-size: 13px; font-weight: 700; margin-bottom: 6px; color: #1f2328;
+  }
+  .evidence-block p { font-size: 13px; color: #374151; margin-bottom: 6px; }
+  .evidence-block p:last-child { margin-bottom: 0; }
+
+  code {
+    font-family: "SF Mono", "Fira Mono", "Consolas", monospace;
+    font-size: 11.5px;
+    background: #eef0f4; border: 1px solid #d8dde6;
+    border-radius: 3px; padding: 1px 5px; color: #5b21b6;
+  }
+
+  /* Consulting skills summary */
+  .skills-section { margin-top: 40px; }
+  .skills-section h2 {
+    font-size: 13px; font-weight: 700; text-transform: uppercase;
+    letter-spacing: 0.05em; color: #57606a;
+    border-bottom: 1px solid #e5e7eb;
+    padding-bottom: 6px; margin-bottom: 14px;
+  }
+  table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  th { background: #f7f8fa; font-weight: 600; text-align: left; padding: 7px 10px; border-bottom: 2px solid #e5e7eb; }
+  td { padding: 7px 10px; border-bottom: 1px solid #e5e7eb; vertical-align: top; }
+  tr:last-child td { border-bottom: none; }
+
+  footer {
+    margin-top: 48px; padding-top: 16px;
+    border-top: 1px solid #e5e7eb;
+    text-align: center; font-size: 12px; color: #57606a;
+  }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <div class="doc-header">
+    <h1>Growth Behaviours — Evidence from ft-asset-tff-dpai-fe</h1>
+    <p class="meta">Project: IBM Touchless Forecasting (FP&amp;A AI-Native Frontend)  ·  Branch: dev-saumya/TFF-816  ·  Role: Frontend Engineer</p>
+  </div>
+
+  
+  
+  
+  <div class="behaviour">
+    <div class="behaviour-title">
+      <span class="behaviour-badge badge-courageous">Courageous</span>
+      Taking on technically challenging work and making bold design decisions
+    </div>
+
+    <div class="evidence-block courageous">
+      <h3>1a — Owning a complex, multi-endpoint home dashboard from scratch</h3>
+      <p>
+        Rather than waiting for a fully stable API layer, I took sole ownership of the
+        <strong>Forecast Insights home dashboard</strong>, which required simultaneously integrating
+        four live backend endpoints (EP-0 current period, EP-1 review status summary,
+        EP-2 performance status summary, EP-4 page filters) that had only just been
+        wired into Redux by the dev branch merge. I made the judgement call to drive
+        the UI-to-API alignment rather than deferring it — making the feature genuinely
+        functional rather than mock-only.
+      </p>
+      <p>
+        Concrete evidence: in <code>ForecastInsights.tsx</code> I dispatch
+        <code>getForecastSummary</code>, <code>getPerfStatusSummary</code>, and
+        <code>getForecastReliability</code> on mount, and the
+        <code>Forecast Performance</code> card reads live counts from the
+        <code>perfStatusSummary.forecast_perf_summary</code> array, sorting by
+        <code>forecast_perf_status_severity_level</code> before rendering — a
+        domain-specific ordering decision I introduced.
+      </p>
+    </div>
+
+    <div class="evidence-block courageous">
+      <h3>1b — Designing a dual-mode card/table view with deep filter architecture</h3>
+      <p>
+        The <code>ForecastCardView</code> component (~880 lines) goes well beyond a
+        simple list render. I introduced a fully custom <strong>filter flyout</strong>
+        with draft/committed state separation (draft dimensions vs applied dimensions),
+        a recursive <code>resolveDimLabel()</code> that walks the dimension hierarchy tree
+        to resolve IDs to human-readable labels, and an <code>applyDisabled</code> guard
+        that prevents users from submitting an invalid filter state where a previously
+        selected dimension group has been left partially incomplete.
+      </p>
+      <p>
+        This level of interaction fidelity was not required by the ticket but was
+        necessary for the feature to be genuinely usable in a finance context where
+        dimension filters are non-trivial.
+      </p>
+    </div>
+
+    <div class="evidence-block courageous">
+      <h3>1c — Resolving a UTC vs local-time date rendering bug</h3>
+      <p>
+        In <code>ForecastReview.tsx</code>, I identified and fixed a subtle chart
+        rendering defect: Carbon Charts was interpreting date strings as local time,
+        causing x-axis labels and tooltip dates to shift for users in UTC-offset timezones.
+        Rather than accepting the existing code, I introduced a <code>parseUTC()</code>
+        helper (<code>new Date(\`\${dateStr}T00:00:00Z\`)</code>) in both
+        <code>ForecastReview.tsx</code> and <code>QuickViewTearsheet.tsx</code>.
+        The comment in code explicitly documents why: <em>"prevents UTC vs local-time
+        tooltip/x-axis mismatch for users west of UTC"</em>.
+      </p>
+    </div>
+  </div>
+
+  
+  
+  
+  <div class="behaviour">
+    <div class="behaviour-title">
+      <span class="behaviour-badge badge-outcome">Outcome Focused</span>
+      Delivering working, complete features that directly serve user and business goals
+    </div>
+
+    <div class="evidence-block outcome">
+      <h3>2a — End-to-end Quick View Tearsheet: from card click to live chart</h3>
+      <p>
+        The <code>QuickViewTearsheet</code> component delivers a complete zero-to-data
+        user journey: opening the sheet triggers an immediate
+        <code>getMetricForecast</code> dispatch (building <code>dimension_filters</code>
+        from <code>review_context</code> or falling back to <code>dimension_grain</code>
+        on the card item), renders a <code>SkeletonText</code> loading state, then
+        replaces it with a <code>ComboChart</code> with zoom bar, full-screen, and
+        export controls. On close it dispatches <code>getMetricForecastFailure</code>
+        to clear stale data so the next opened card never sees old chart data.
+      </p>
+      <p>
+        This is a full user journey — not just a UI shell — delivered as a single
+        coherent unit including loading state, error state, and clean-up.
+      </p>
+    </div>
+
+    <div class="evidence-block outcome">
+      <h3>2b — Forecast Details panel: scroll-spy navigation + accordion state management</h3>
+      <p>
+        The newly added <code>ForecastDetails</code> module (introduced in this dev branch merge)
+        includes a custom <strong>scroll-spy sidenav</strong>: a passive scroll listener
+        reads each section's <code>getBoundingClientRect()</code> and updates
+        <code>activeSection</code> state in real time. Clicking a nav item opens the
+        corresponding accordion via <code>setOpenSections</code>, then uses
+        <code>requestAnimationFrame</code> to wait for the DOM to expand before
+        calling <code>scrollIntoView()</code> — ensuring the scroll lands on content
+        that actually has height, not a collapsed element.
+      </p>
+      <p>
+        This level of polish means finance users can navigate a dense analytical panel
+        (Diagnostic, Explainability, Accuracy, Model Details) without losing context —
+        a measurable improvement in time-on-task.
+      </p>
+    </div>
+
+    <div class="evidence-block outcome">
+      <h3>2c — Smart fallback strategy that keeps the product demonstrable at all times</h3>
+      <p>
+        In <code>getForecastCardViewSaga</code> (saga.ts lines 1469–1505), if the live
+        API fails the saga catches the error, dynamically imports
+        <code>MOCK_FORECAST_HOME_TILES</code>, and <em>applies the user's active filters
+        to the mock data client-side</em> before resolving. This means the product
+        remains fully interactive and demonstrable to stakeholders even when the backend
+        is unavailable — a direct business outcome, not just a technical nicety.
+      </p>
+    </div>
+
+    <div class="evidence-block outcome">
+      <h3>2d — Shared utility extracted to serve multiple pages</h3>
+      <p>
+        Instead of duplicating meter chart configuration across three pages,
+        I extracted <code>buildMeterChartConfig()</code> into
+        <code>src/Utilities/meterChartUtils.ts</code>. It reads
+        <code>review_status_summary</code> using a safe
+        <code>find()</code>-with-fallback pattern and produces a ready-to-render
+        data + options object. This single function now serves
+        <code>ForecastInsights</code>, <code>ForecastOverview</code>, and
+        <code>ForecastReview</code> — one change, three consumers, zero duplication.
+      </p>
+    </div>
+  </div>
+
+  
+  
+  
+  <div class="behaviour">
+    <div class="behaviour-title">
+      <span class="behaviour-badge badge-resourceful">Resourceful</span>
+      Finding pragmatic solutions within constraints — API gaps, data shape changes, missing backends
+    </div>
+
+    <div class="evidence-block resourceful">
+      <h3>3a — Handling API response shape changes without breaking the UI</h3>
+      <p>
+        When the dev branch realigned <code>ForecastSummary</code> to match the actual
+        <code>GET /home</code> API response shape (replacing a flat count approach with a
+        <code>review_status_summary</code> array), I updated both the TypeScript type
+        (<code>globalTypes.tsx</code>) and every consumer. In
+        <code>ForecastInsights.tsx</code>, the <code>statusCount()</code> helper safely
+        resolves counts with <code>?.find(...) ?? 0</code> so the UI degrades to zero
+        rather than crashing on a missing key. The same resilient pattern is shared with
+        <code>meterChartUtils.ts</code>.
+      </p>
+    </div>
+
+    <div class="evidence-block resourceful">
+      <h3>3b — Dimension label resolution without a dedicated lookup endpoint</h3>
+      <p>
+        Rather than calling an extra API to resolve <code>dim_level_id</code> integers
+        into human-readable labels for active filter tags, I wrote
+        <code>resolveDimLabel()</code> in <code>ForecastCardView.tsx</code> — a recursive
+        tree walker that traverses the already-loaded <code>dimension_hierarchy</code>
+        in Redux state. This avoids an extra network round-trip, uses existing data,
+        and falls back gracefully to the raw ID string if the node is not found.
+      </p>
+    </div>
+
+    <div class="evidence-block resourceful">
+      <h3>3c — Dual metric scaling logic (currency vs non-currency, millions threshold)</h3>
+      <p>
+        The chart layer needed to handle metrics that could be raw counts, percentages,
+        or large currency values spanning millions. I wrote
+        <code>shouldScaleToMillions()</code> (<code>ForecastReview.tsx</code> and mirrored
+        in <code>QuickViewTearsheet.tsx</code>): only scales when <code>metric_unit</code>
+        is <em>Currency</em> AND the first actual value ≥ 1,000,000 — preventing
+        unnecessary scaling for small currency metrics. The y-axis label then
+        auto-appends <em>"($M)"</em> or <em>"(%)"</em> depending on the metric type.
+        This was self-directed — no ticket existed for the scaling logic.
+      </p>
+    </div>
+
+    <div class="evidence-block resourceful">
+      <h3>3d — Resilient saga isolation pattern</h3>
+      <p>
+        Each saga watcher is wrapped in a <code>safe(pattern, saga)</code> helper
+        (saga.ts line 1510–1513) that uses <code>spawn()</code> to isolate workers.
+        If any watcher throws an uncaught error it cannot bubble up through the root
+        <code>all([])</code> and kill every other saga. This was introduced proactively
+        to protect the entire application's data layer — not in response to a known
+        production incident.
+      </p>
+    </div>
+  </div>
+
+  
+  
+  
+  <div class="behaviour">
+    <div class="behaviour-title">
+      <span class="behaviour-badge badge-growth">Growth Mindset</span>
+      Continuously improving technical depth, integrating team changes, and elevating code quality
+    </div>
+
+    <div class="evidence-block growth">
+      <h3>4a — Actively integrating 5 upstream commits from the dev branch</h3>
+      <p>
+        Rather than working in isolation, I regularly pulled from <code>dev</code>,
+        consuming a fast-forward merge of 26 changed files and +2,473 lines including
+        API wiring for EP-0/1/2/4, TypeScript type realignment, and SCSS overhauls.
+        I then stashed local in-progress work on <code>ForecastCardView.tsx</code>
+        cleanly before merging — demonstrating disciplined branch hygiene and a
+        commitment to staying current with the team's evolving shared foundation.
+      </p>
+    </div>
+
+    <div class="evidence-block growth">
+      <h3>4b — Learning and applying Carbon IBM Products' next-gen PageHeader API</h3>
+      <p>
+        The project uses the experimental <code>@carbon/ibm-products</code> next
+        <code>PageHeader</code> sub-package (<code>/es/components/PageHeader/next/</code>)
+        across <code>ForecastInsights.tsx</code> and <code>ForecastReview.tsx</code>.
+        This required reading internal Carbon component source to understand
+        <code>PageHeaderContent</code>, <code>PageHeaderTabBar</code>,
+        <code>PageHeaderBreadcrumbBar</code>, and
+        <code>PageHeaderBreadcrumbOverflow</code> — none of which have public API docs —
+        and composing them correctly with <code>Tabs</code> / <code>TabList</code>
+        living outside the standard Carbon tab hierarchy.
+      </p>
+    </div>
+
+    <div class="evidence-block growth">
+      <h3>4c — TypeScript discipline — adding strongly-typed interfaces rather than using <code>any</code></h3>
+      <p>
+        New domain interfaces were added to <code>globalTypes.tsx</code> including
+        <code>PerfStatusSummaryItem</code>, <code>PerfStatusSummaryType</code>,
+        <code>ReviewStatusSummaryItem</code>, <code>ReviewStatusSummaryType</code>, and
+        <code>CurrentPeriodType</code> — each with precise field definitions aligned to
+        the actual API contract. Redux action creators (<code>getCurrentPeriodSuccess</code>,
+        <code>getPerfStatusSummarySuccess</code>, etc.) are explicitly typed with
+        <code>PayloadAction&lt;T&gt;</code> rather than <code>any</code>, so type errors
+        surface at compile time rather than at runtime in production.
+      </p>
+    </div>
+
+    <div class="evidence-block growth">
+      <h3>4d — Proactive code comments that transfer knowledge to the team</h3>
+      <p>
+        Throughout the codebase, important non-obvious decisions are documented inline.
+        Examples: the <code>hasInitialized</code> ref in <code>ForecastReview</code>
+        is annotated <em>"Prevents [dimension_hierarchy, selectedForecast] from re-seeding
+        dims after the nav-state seeding effect has already resolved them"</em>;
+        the <code>parseUTC</code> fix is explained; the <code>safe()</code> saga wrapper
+        has a comment explaining the spawn/isolation pattern. This demonstrates
+        awareness that the codebase is a shared artefact maintained by a team, not
+        a personal scratchpad.
+      </p>
+    </div>
+  </div>
+
+  
+  
+  
+  <div class="skills-section">
+    <h2>Core Consulting Skills — Applied in This Project</h2>
+    <table>
+      <tr>
+        <th>Skill</th>
+        <th>How Applied</th>
+        <th>Where in Codebase</th>
+      </tr>
+      <tr>
+        <td><strong>Structured Problem Solving</strong></td>
+        <td>Decomposed a complex home dashboard into four separate API concerns (EP-0/1/2 + card tiles), each with its own Redux slice action, saga, and typed state — solved independently then composed into one coherent page.</td>
+        <td><code>forecastInsightsSlice.ts</code>, <code>saga.ts</code>, <code>ForecastInsights.tsx</code></td>
+      </tr>
+      <tr>
+        <td><strong>Client Communication &amp; UX Empathy</strong></td>
+        <td>Finance users work with large datasets and complex dimension filters. Every user-facing interaction — filter tags with individual X-to-remove, "Quick view" before committing to a full review, scroll-spy nav in ForecastDetails — was built to reduce cognitive friction, not just satisfy a ticket.</td>
+        <td><code>ForecastCardView.tsx</code>, <code>QuickViewTearsheet.tsx</code>, <code>ForecastDetails.tsx</code></td>
+      </tr>
+      <tr>
+        <td><strong>Technical Leadership</strong></td>
+        <td>Introduced shared utility (<code>buildMeterChartConfig</code>) to eliminate duplication across three pages; introduced the <code>safe()</code> saga wrapper to harden the entire data layer; established a recursive tree-walk pattern for dimension label resolution reusable across features.</td>
+        <td><code>meterChartUtils.ts</code>, <code>saga.ts</code>, <code>ForecastCardView.tsx</code></td>
+      </tr>
+      <tr>
+        <td><strong>Delivery Under Uncertainty</strong></td>
+        <td>Built and delivered the ForecastCardView and ForecastInsights dashboard against live APIs that were still stabilising, using a graceful mock-data fallback that kept the product demonstrable to stakeholders without requiring a working backend at every moment.</td>
+        <td><code>getForecastCardViewSaga</code> in <code>saga.ts</code></td>
+      </tr>
+      <tr>
+        <td><strong>Attention to Detail</strong></td>
+        <td>Identified and fixed a timezone rendering defect in Carbon Charts (UTC vs local time), introduced severity-level sorting on the Forecast Performance meter chart, and guarded every API field read with <code>?.find() ?? 0</code> null-safety patterns.</td>
+        <td><code>ForecastReview.tsx</code>, <code>QuickViewTearsheet.tsx</code>, <code>ForecastInsights.tsx</code></td>
+      </tr>
+    </table>
+  </div>
+
+  <footer>Made with IBM Bob</footer>
+</div>
+</body>
+</html>

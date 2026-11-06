@@ -1,0 +1,30 @@
+.duplicate-adj-modal__body {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  padding-top: 0.5rem;
+
+  // Override Carbon TextInput label to match design
+  .cds--label {
+    font-size: 0.875rem;
+  }
+}
+
+.duplicate-adj-modal__reason-wrapper {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.duplicate-adj-modal__reason-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.875rem;
+  color: var(--cds-text-secondary, #525252);
+}
+
+.duplicate-adj-modal__char-count {
+  font-size: 0.75rem;
+  color: var(--cds-text-secondary, #525252);
+}

@@ -1,0 +1,401 @@
+@use "@carbon/react/scss/spacing" as *;
+@use "@carbon/react/scss/type" as *;
+@use "@carbon/react/scss/theme" as *;
+
+// Scoped inside .forecast-adjustment to preserve the same CSS specificity
+// as the original ForecastAdjustment.scss.
+.forecast-adjustment {
+  // ── Reset link (top-right of section) ────────────────────────────
+  .fa-section__reset {
+    display: flex;
+    justify-content: flex-end;
+    margin-bottom: $spacing-04;
+  }
+
+  // ── Form grid ────────────────────────────────────────────────────
+  // Keep a uniform section inset at all breakpoints while removing the
+  // extra outer column padding from the first and last grid columns.
+  .fa-form-grid {
+    margin-inline: 0;
+    row-gap: $spacing-07;
+  }
+
+  .fa-form-grid--top {
+    margin-bottom: $spacing-07;
+  }
+
+  // ── Period dropdowns row — two dropdowns side-by-side ────────────
+  // Full width on mobile/tablet; constrained to left half on desktop.
+  .fa-periods-row {
+    display: flex;
+    gap: $spacing-05;
+    // Allow the dropdown menu to render outside this container
+    overflow: visible;
+
+    .fa-col--period-start,
+    .fa-col--period-end {
+      flex: 1 1 0;
+      min-width: 0;
+      // Ensure dropdown popup is not clipped by the flex child
+      overflow: visible;
+    }
+  }
+
+  // Allow the Carbon dropdown menu to escape the column container
+  .fa-col--periods {
+    overflow: visible;
+  }
+
+  // Desktop only: constrain form fields to left half
+  @media (min-width: 1056px) {
+    .fa-periods-row {
+      max-width: 50%;
+    }
+
+    .fa-col--adjust-in,
+    .fa-col--adjustment {
+      max-width: 50%;
+    }
+  }
+
+  .fa-field-label {
+    @include type-style("label-01");
+    color: $text-secondary;
+    margin-bottom: $spacing-03;
+  }
+
+  .fa-computed-amount {
+    @include type-style("body-short-01");
+    color: $text-secondary;
+    margin-top: $spacing-03;
+
+    strong {
+      color: $text-primary;
+    }
+  }
+
+  // ── Auto-balance section heading ──────────────────────────────────
+  .fa-autobalance__header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    margin-bottom: $spacing-04;
+  }
+
+  .fa-autobalance__heading {
+    @include type-style("body-short-01");
+    color: $text-secondary;
+    margin-bottom: 0;
+  }
+
+  .fa-autobalance__reset {
+    flex: 0 0 auto;
+  }
+
+  // ── Auto-balance toggle row ───────────────────────────────────────
+  .fa-autobalance {
+    position: relative; // Contain Carbon's visually-hidden toggle button so
+    // focus() does not scroll the page to the viewport origin.
+    display: flex;
+    align-items: center;
+    gap: $spacing-02;
+    margin-bottom: $spacing-02;
+
+    // Carbon Toggle: suppress all built-in label/side-text layout
+    .cds--toggle__appearance {
+      margin: 0;
+    }
+  }
+
+  // Inline label text next to the toggle switch
+  .fa-autobalance__label {
+    @include type-style("body-short-01");
+    color: $text-secondary;
+  }
+
+  @media (min-width: 672px) {
+    .fa-form-grid {
+      --cds-grid-margin: 0;
+      padding-inline: 0;
+    }
+  }
+
+  @media (max-width: 1055px) {
+    .fa-period-table {
+      overflow-x: auto;
+
+      .cds--toolbar-content {
+        gap: 0;
+      }
+    }
+
+    .fa-autobalance {
+      flex-wrap: wrap;
+
+      .fa-autobalance__label {
+        flex: 1 1 auto;
+        min-width: 0;
+      }
+    }
+  }
+
+  @media (max-width: 671px) {
+    .fa-autobalance__header {
+      align-items: flex-start;
+      flex-direction: column;
+    }
+  }
+
+  @media (max-width: 671px) {
+    .fa-form-grid {
+      row-gap: $spacing-06;
+    }
+
+    .fa-form-grid--top {
+      margin-bottom: $spacing-06;
+    }
+
+    // ── DatePicker: make fully fluid inside narrow sm=2 columns ──────
+    // Carbon DatePicker has hardcoded min-widths and fixed widths on its
+    // inner elements that cause overflow at mobile. Override them all to
+    // fill the parent column width.
+    .fa-col--period-start,
+    .fa-col--period-end {
+      // Prevent any child from bleeding outside the column
+      overflow: hidden;
+
+      .cds--date-picker {
+        width: 100%;
+      }
+
+      .cds--date-picker-container {
+        width: 100%;
+        min-width: 0;
+      }
+
+      .cds--date-picker-input__wrapper {
+        width: 100%;
+      }
+
+      .cds--date-picker__input {
+        width: 100%;
+        min-width: 0;
+      }
+
+      .cds--label {
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        max-width: 100%;
+      }
+    }
+
+    .fa-section__reset,
+    .fa-autobalance,
+    .fa-overage-banner,
+    .fa-period-table {
+      margin-inline: 0;
+    }
+
+    .fa-period-table {
+      .cds--table-toolbar {
+        min-block-size: auto;
+      }
+
+      .cds--toolbar-content {
+        align-items: stretch;
+        flex-wrap: nowrap;
+        gap: 0;
+      }
+
+      .cds--toolbar-search-container-expandable,
+      .cds--toolbar-search-container-expandable.cds--toolbar-search-container-active,
+      .cds--toolbar-search-container-expandable:focus-within {
+        inline-size: auto;
+      }
+
+      .cds--toolbar-search-container-expandable {
+        flex: 1 1 auto;
+        min-inline-size: 0;
+        order: 1;
+      }
+
+      .fa-actions-menu-btn {
+        flex: 0 0 auto;
+        order: 2;
+        margin-inline-start: 0;
+      }
+
+      .fa-actions-menu-btn,
+      .fa-actions-menu-btn .cds--menu-button__trigger {
+        inline-size: 3rem;
+        min-inline-size: 3rem;
+        padding-inline: 0;
+        font-size: 0;
+      }
+
+      .fa-actions-menu-btn .cds--menu-button__label,
+      .fa-actions-menu-btn .cds--btn__text {
+        display: none;
+      }
+
+      .fa-actions-menu-btn .cds--btn__icon,
+      .fa-actions-menu-btn svg {
+        font-size: initial;
+      }
+    }
+  }
+
+  // ── Inline error notification (auto-balance OFF, sum ≠ target) ──
+  // Mirrors .mh-error-notification in MetricHierarchy for consistent spacing.
+  .fa-error-notification {
+    width: 100%;
+    max-width: 100%;
+    margin-bottom: $spacing-03;
+
+    .cds--inline-notification {
+      max-width: 100%;
+      width: 100%;
+      padding-block: $spacing-03;
+    }
+  }
+
+  // ── Inline overage banner (auto-balance OFF, sum ≠ target) ───────
+  // Mirrors .mh-overage-banner in MetricHierarchy for visual consistency.
+  // Only the banner for the column the user last edited is rendered.
+  .fa-overage-banner {
+    display: flex;
+    align-items: flex-start;
+    gap: $spacing-04;
+    padding: $spacing-04 $spacing-05;
+    background-color: var(--cds-layer-01);
+    border: 1px solid $support-error;
+    border-left: 3px solid $support-error;
+    margin-bottom: $spacing-03;
+
+    .fa-overage-banner__icon {
+      flex-shrink: 0;
+      fill: $support-error;
+      margin-top: 1px;
+    }
+
+    .fa-overage-banner__body {
+      display: flex;
+      flex-direction: column;
+      gap: $spacing-02;
+    }
+
+    .fa-overage-banner__title {
+      @include type-style("body-compact-01");
+      color: var(--cds-text-primary);
+      font-weight: 600;
+      margin: 0;
+    }
+
+    .fa-overage-banner__subtitle {
+      @include type-style("body-compact-01");
+      color: var(--cds-text-primary);
+      margin: 0;
+    }
+  }
+
+  // ── Plain toolbar (mirrors .mh-toolbar in MetricHierarchy) ───────
+  .fa-toolbar {
+    display: flex;
+    align-items: stretch;
+    border-bottom: 1px solid $border-subtle;
+  }
+
+  .fa-toolbar__search {
+    flex: 1;
+
+    // Blend search into the toolbar background, remove bottom border
+    .cds--search-input {
+      border-block-end: none;
+      background-color: var(--cds-layer-01);
+    }
+
+    .cds--search-magnifier svg,
+    .cds--search-close svg {
+      fill: $text-secondary;
+    }
+  }
+
+  .fa-actions-menu-btn {
+    flex-shrink: 0;
+  }
+
+  // ── Period table (Carbon DataTable) ──────────────────────────────
+  .fa-period-table {
+    .fa-actions-menu-btn,
+    .fa-actions-menu-btn .cds--menu-button__trigger {
+      block-size: 2rem;
+      margin: 0;
+    }
+
+    .cds--table-column-menu,
+    td.cds--table-column-menu {
+      vertical-align: middle;
+    }
+
+    td.cds--table-column-menu,
+    .cds--table-column-menu,
+    td {
+      overflow: hidden;
+      white-space: nowrap;
+      text-overflow: ellipsis;
+    }
+  }
+
+  // ── Resizable column header ───────────────────────────────────────
+  .fa-th-resizable {
+    position: relative;
+    overflow: hidden;
+    user-select: none;
+
+    .cds--table-header-label {
+      display: flex;
+      align-items: center;
+      width: 100%;
+      overflow: hidden;
+    }
+
+    .fa-th-label {
+      flex: 1;
+      overflow: hidden;
+      white-space: nowrap;
+      text-overflow: ellipsis;
+    }
+  }
+
+  // ── Column resize drag handle ─────────────────────────────────────
+  .fa-col-resize-handle {
+    position: absolute;
+    right: 0;
+    top: 0;
+    bottom: 0;
+    width: 4px;
+    cursor: col-resize;
+    background: transparent;
+    z-index: 2;
+
+    &:hover,
+    &:active {
+      background-color: $interactive;
+    }
+  }
+
+  .fa-amount-cell {
+    .cds--number-input-wrapper {
+      width: 100%;
+    }
+  }
+
+  // ── Empty / no-data state (mirrors .mh-empty-cell in MetricHierarchy) ─
+  .fa-empty-cell {
+    @include type-style("body-short-01");
+    color: $text-secondary;
+    text-align: center;
+    padding: $spacing-07 $spacing-05;
+  }
+}

@@ -1,0 +1,47 @@
+// Backgrounds
+$background: var(--cds-background);
+$layer-background-02: var(--cds-layer-background-02);
+$layer: var(--cds-layer);
+$layer-hover: var(--cds-layer-hover);
+$background-brand: var(--cds-background-brand);
+$background-error: var(--cds-text-error);
+$background-warning: var(--cds-support-warning);
+$background-success: var(--cds-support-success);
+
+//Filed
+$field-02: var(--cds-field-02);
+
+//Button 
+$button-primary: var(--cds-button-primary);
+$button-primary-hover: var(--cds-button-primary-hover);
+$button-primary-active: var(--cds-button-primary-active);
+
+//Focus
+$focus: var(--cds-focus);
+
+
+$highlight: var(--cds-highlight);
+
+// Text
+$text-primary: var(--cds-text-primary);
+$text-secondary: var(--cds-text-secondary);
+$text-on-color: var(--cds-text-on-color);
+$text-placeholder: var(--cds-text-placeholder);
+$text-error: var(--cds-text-error);
+$text-success: var(--cds-support-success);
+$text-blue: var(--cds-link-primary);
+$text-placeholder: var(--cds-text-placeholder);
+$text-on-color: var(--cds-text-on-color);
+
+// Borders
+$border-subtle: var(--cds-border-subtle);
+
+// Brand / interactive
+$link-primary: var(--cds-link-primary);
+
+// RGB version (for opacity usage)
+$link-primary-rgb: var(--cds-link-primary-rgb);
+
+$card-background: #ffffff;
+$text-primary: var(--cds-text-primary);
+$focus: #0f62ac;

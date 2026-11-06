@@ -1,0 +1,83 @@
+
+@use '../../styles/tokens' as *;
+
+.rev-baseline-component {
+    margin-top: 8.2vh;
+    display: flex;
+    background: $background;
+
+    .left-section {
+        width: 4%;
+        border-right: 1px solid $border-subtle;
+        height: 91.7vh;
+
+        background: linear-gradient(1deg,
+                rgba($link-primary-rgb, 0.08),
+                transparent);
+    }
+
+    .body {
+        width: 70%;
+
+        .heading {
+            padding: 15px;
+            border-bottom: 1px solid $border-subtle;
+
+            h1 {
+                font-weight: 600;
+                color: $text-primary;
+            }
+        }
+
+        .filters-section {
+            padding: 15px;
+            border-bottom: 1px solid $border-subtle;
+        }
+
+        .chart-outer-div {
+            display: flex;
+            height: 66vh;
+
+            .options-div {
+                width: 25%;
+                border-right: 1px solid $border-subtle;
+
+                .option {
+                    padding: 12px 15px;
+                    background-color: $layer;
+                    border-bottom: 1px solid $border-subtle;
+                    font-size: 11px;
+                    cursor: pointer;
+                    border-left: 2px solid $border-subtle;
+                    color: $text-secondary;
+
+                    &.active {
+                        border-left: 2px solid $link-primary;
+                        font-weight: 600;
+                        color: $text-primary;
+                    }
+
+                    &:hover {
+                        border-left: 2px solid $link-primary;
+                        font-weight: 600;
+                        background-color: $layer-hover;
+                    }
+                }
+            }
+
+            .chart-container {
+                width: 75%;
+                background-color: $layer;
+                overflow-y: auto;
+            }
+        }
+    }
+
+    .chat-history-section{
+        width: 100%; // Take full width since chat section is removed
+        height: 91vh;
+        overflow-y: auto;
+    }
+
+    // .chat-section removed - chat is now handled globally in Layout component
+}

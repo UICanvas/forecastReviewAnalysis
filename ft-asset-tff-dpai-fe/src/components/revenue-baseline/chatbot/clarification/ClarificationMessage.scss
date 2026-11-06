@@ -1,0 +1,60 @@
+@use '@carbon/react/scss/spacing' as *;
+@use '@carbon/react/scss/theme' as *;
+@use '@carbon/react/scss/type' as *;
+
+.clarification-message {
+  padding: $spacing-05;
+  background-color: $layer-01;
+  border-radius: 8px;
+  margin: $spacing-03 0;
+  position: relative;
+  z-index: 1;
+}
+
+.clarification-question {
+  @include type-style('heading-03');
+  color: $text-primary;
+  margin-bottom: $spacing-05;
+}
+
+.checkbox-group {
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-04;
+  margin-bottom: $spacing-03;
+  
+  .cds--checkbox-wrapper {
+    pointer-events: auto;
+  }
+}
+
+.clarification-actions {
+  margin-top: $spacing-05;
+  display: flex;
+  justify-content: flex-end;
+}
+
+// Ensure Carbon radio buttons and checkboxes are clickable
+:global {
+  .clarification-message {
+    .cds--radio-button-group {
+      display: flex;
+      flex-direction: column;
+      gap: $spacing-03;
+    }
+    
+    .cds--radio-button-wrapper,
+    .cds--checkbox-wrapper {
+      pointer-events: auto;
+      cursor: pointer;
+    }
+    
+    .cds--radio-button__label,
+    .cds--checkbox-label {
+      cursor: pointer;
+      pointer-events: auto;
+    }
+  }
+}
+
+// Made with Bob

@@ -1,0 +1,259 @@
+
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<title>IBM Touchless Forecasting — Project Overview</title>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, "Segoe UI", system-ui, sans-serif;
+    font-size: 14px;
+    line-height: 1.6;
+    color: #1f2328;
+    background: #ffffff;
+    padding: 32px 16px 48px;
+  }
+  .page { max-width: 760px; margin: 0 auto; }
+  h1 { font-size: 22px; font-weight: 700; color: #1f2328; margin-bottom: 4px; }
+  .subtitle { color: #57606a; font-size: 13px; margin-bottom: 28px; }
+  h2 {
+    font-size: 13px; font-weight: 700; text-transform: uppercase;
+    letter-spacing: 0.05em; color: #57606a;
+    border-bottom: 1px solid #e5e7eb;
+    padding-bottom: 6px; margin: 28px 0 14px;
+  }
+  h3 { font-size: 14px; font-weight: 600; color: #1f2328; margin-bottom: 6px; }
+  p { margin-bottom: 10px; }
+
+  /* Chips / Badges */
+  .badge-row { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 14px; }
+  .badge {
+    display: inline-block; padding: 2px 10px; border-radius: 12px;
+    font-size: 12px; font-weight: 500;
+    background: #f7f8fa; border: 1px solid #e5e7eb; color: #1f2328;
+  }
+  .badge.blue   { background: #eff6ff; border-color: #bfdbfe; color: #1e40af; }
+  .badge.purple { background: #f5f3ff; border-color: #ddd6fe; color: #5b21b6; }
+  .badge.green  { background: #f0fdf4; border-color: #bbf7d0; color: #166534; }
+  .badge.amber  { background: #fffbeb; border-color: #fde68a; color: #92400e; }
+
+  /* Two-column grid */
+  .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-bottom: 14px; }
+  @media (max-width: 540px) { .grid-2 { grid-template-columns: 1fr; } }
+
+  /* Cards */
+  .card {
+    background: #f7f8fa; border: 1px solid #e5e7eb;
+    border-radius: 6px; padding: 14px 16px;
+  }
+  .card h3 { margin-bottom: 8px; }
+
+  /* Tables */
+  table { width: 100%; border-collapse: collapse; font-size: 13px; margin-bottom: 14px; }
+  th { background: #f7f8fa; font-weight: 600; text-align: left; padding: 7px 10px; border-bottom: 2px solid #e5e7eb; }
+  td { padding: 6px 10px; border-bottom: 1px solid #e5e7eb; vertical-align: top; }
+  tr:last-child td { border-bottom: none; }
+  code {
+    font-family: "SF Mono", "Fira Mono", "Consolas", monospace;
+    font-size: 12px; background: #f7f8fa;
+    border: 1px solid #e5e7eb; border-radius: 3px; padding: 1px 5px; color: #5b21b6;
+  }
+
+  /* Route table accent column */
+  .route-col { color: #3b82d4; font-family: "SF Mono","Fira Mono",monospace; font-size: 12px; }
+
+  /* List */
+  ul { padding-left: 20px; }
+  ul li { margin-bottom: 4px; }
+
+  /* Accent block */
+  .info-block {
+    border-left: 3px solid #3b82d4; background: #eff6ff;
+    padding: 10px 14px; border-radius: 0 4px 4px 0; margin-bottom: 14px; font-size: 13px;
+  }
+  .warn-block {
+    border-left: 3px solid #f59e0b; background: #fffbeb;
+    padding: 10px 14px; border-radius: 0 4px 4px 0; margin-bottom: 14px; font-size: 13px;
+  }
+
+  footer {
+    margin-top: 48px; padding-top: 16px;
+    border-top: 1px solid #e5e7eb;
+    text-align: center; font-size: 12px; color: #57606a;
+  }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <h1>IBM Touchless Forecasting — Frontend</h1>
+  <p class="subtitle">Repository: <strong>ft-asset-tff-dpai-fe</strong>  ·  Active branch: <strong>dev-saumya/TFF-816</strong>  ·  Base: <strong>dev</strong></p>
+
+  
+  <h2>What the app is</h2>
+  <p>
+    An AI-native FP&amp;A (Financial Planning &amp; Analysis) web application built for IBM's
+    <strong>AskFin Touchless Forecasting</strong> platform. It gives finance teams an intelligent
+    workspace to monitor, review, approve, and adjust AI-generated forecasts, backed by a conversational
+    AI chatbot for natural-language data exploration.
+  </p>
+
+  
+  <h2>Tech Stack</h2>
+  <div class="badge-row">
+    <span class="badge blue">React 19.2</span>
+    <span class="badge blue">TypeScript 6.0</span>
+    <span class="badge blue">Vite 8.0</span>
+    <span class="badge purple">Redux Toolkit</span>
+    <span class="badge purple">Redux Saga</span>
+    <span class="badge purple">Redux Persist</span>
+    <span class="badge">React Router DOM v7</span>
+    <span class="badge green">IBM Carbon Design System</span>
+    <span class="badge green">@carbon/charts-react</span>
+    <span class="badge green">@carbon/ibm-products</span>
+    <span class="badge green">@carbon/ai-chat</span>
+    <span class="badge amber">Axios</span>
+    <span class="badge amber">SASS / SCSS</span>
+    <span class="badge">WebSocket</span>
+    <span class="badge">Docker + Helm (IKS)</span>
+  </div>
+
+  
+  <h2>Application Routes</h2>
+  <table>
+    <tr><th>Path</th><th>Component</th><th>Guard</th><th>Context</th></tr>
+    <tr><td class="route-col">/login</td><td>Login</td><td>—</td><td>—</td></tr>
+    <tr><td class="route-col">/forecastinsights</td><td>ForecastInsights</td><td>ProtectedRoute</td><td>—</td></tr>
+    <tr><td class="route-col">/forecastoverview</td><td>ForecastOverview</td><td>ProtectedRoute</td><td>ForecastInfoProvider</td></tr>
+    <tr><td class="route-col">/forecastreview</td><td>ForecastReview</td><td>ProtectedRoute</td><td>ForecastInfoProvider</td></tr>
+    <tr><td class="route-col">/forecastadjustments</td><td>ForecastAdjustments</td><td>ProtectedRoute</td><td>ForecastInfoProvider</td></tr>
+    <tr><td class="route-col">/revenue</td><td>RevenueBaseLine</td><td>ProtectedRoute</td><td>—</td></tr>
+  </table>
+
+  
+  <h2>Feature Modules</h2>
+  <div class="grid-2">
+    <div class="card">
+      <h3>🏠 Forecast Insights</h3>
+      <p>Home dashboard. Displays <strong>Forecast to Review</strong> (meter chart + status counts from EP-1) and <strong>Forecast Performance</strong> (EP-2) summary cards. Tabbed layout with a live card view grid below.</p>
+      <p>Key files: <code>ForecastInsights.tsx</code>, <code>ForecastCardView.tsx</code>, <code>QuickViewTearsheet.tsx</code></p>
+    </div>
+    <div class="card">
+      <h3>📋 Forecast Overview</h3>
+      <p>Dimension-grain selector + paginated data table of all forecasts. Supports updating review status inline.</p>
+      <p>Key files: <code>ForecastOverview.tsx</code>, <code>OverviewTable.tsx</code>, <code>DimensionGrains.tsx</code></p>
+    </div>
+    <div class="card">
+      <h3>📈 Forecast Review</h3>
+      <p>Time-series chart viewer with zoom/reset, confidence intervals, approval flow, and a newly-added <strong>Forecast Details</strong> panel (Accuracy, Diagnostic, Explainability, Model Details tabs).</p>
+      <p>Key files: <code>ForecastReview.tsx</code>, <code>ForecastDetails.tsx</code>, <code>Accuracy.tsx</code>, <code>Diagnostic.tsx</code></p>
+    </div>
+    <div class="card">
+      <h3>✏️ Forecast Adjustments</h3>
+      <p>Multi-step adjustment workflow: select Period &amp; Amount → Metric Hierarchy → Dimension Hierarchy → Review &amp; Apply. Supports draft save, duplicate, and delete.</p>
+      <p>Key files: <code>ForecastAdjustments.tsx</code>, <code>PeriodAndAmount.tsx</code>, <code>MetricHierarchy.tsx</code>, <code>DimensionHierarchy.tsx</code></p>
+    </div>
+    <div class="card">
+      <h3>💬 Revenue Baseline &amp; Chatbot</h3>
+      <p>Revenue charts + AI chat interface (<code>@carbon/ai-chat</code>). Supports three response types: Plain Text, Workspace Panel (charts/tables), and Clarification Modal (carousel). Session history via Redux Persist.</p>
+      <p>Key files: <code>ChatBotCarbon.tsx</code>, <code>WorkspaceCard.tsx</code>, <code>ClarificationModal.tsx</code></p>
+    </div>
+    <div class="card">
+      <h3>🔐 Auth</h3>
+      <p>Login page with protected route guard. On load, <code>App.tsx</code> calls <code>authService.getCurrentUser()</code> to rehydrate auth state.</p>
+      <p>Key files: <code>Login.tsx</code>, <code>routes/protectedRoute.tsx</code>, <code>features/mainSlice.ts</code></p>
+    </div>
+  </div>
+
+  
+  <h2>State Management (Redux)</h2>
+  <table>
+    <tr><th>Slice</th><th>Owns</th></tr>
+    <tr><td><code>forecastInsights</code></td><td>Summary, reliabilities, plan performance, card view, overview, review filters, metric forecasts, approvals, current period, review status summary, perf status summary</td></tr>
+    <tr><td><code>main</code></td><td>Auth state, user object, token, UI loading flag, toast queue</td></tr>
+    <tr><td><code>forecastAdjustments</code></td><td>Adjustments list, filters, saved adjustment, period/amount, metric hierarchy, dimension hierarchy, draft &amp; apply state</td></tr>
+    <tr><td><code>chatBot</code></td><td>Conversations, active session, loading state</td></tr>
+  </table>
+  <p>Side effects are handled by <strong>Redux Saga</strong> watchers in <code>src/store/saga.ts</code> (~1 500 lines, 25+ sagas).</p>
+
+  
+  <h2>Backend API Endpoints (Forecast Service)</h2>
+  <p>Base URL: <code>VITE_FORECAST_BASE_URL</code> (e.g. <code>/api/v1/forecast</code>)</p>
+  <table>
+    <tr><th>Label</th><th>Method + Path</th><th>Used by</th></tr>
+    <tr><td>EP-0 Current Period</td><td><code>GET /home/current-period</code></td><td>ForecastInsights header</td></tr>
+    <tr><td>EP-1 Review Status</td><td><code>GET /home/review-status-summary</code></td><td>"Forecast to Review" card</td></tr>
+    <tr><td>EP-2 Perf Status</td><td><code>GET /home/perf-status-summary</code></td><td>"Forecast Performance" card</td></tr>
+    <tr><td>Home Summary</td><td><code>GET /home</code></td><td>Meter chart, review counts</td></tr>
+    <tr><td>Home Tiles</td><td><code>POST /home/tiles</code></td><td>ForecastCardView grid</td></tr>
+    <tr><td>Page Filters (EP-4)</td><td><code>GET /page-filters</code></td><td>ForecastReview filters</td></tr>
+    <tr><td>Metric Forecast</td><td><code>POST /review/metric-forecast</code></td><td>Review chart</td></tr>
+    <tr><td>Approve / Undo</td><td><code>PATCH /review/approve-forecast</code> / <code>PATCH /review/approvals/{id}/cancel</code></td><td>Approval flow</td></tr>
+    <tr><td>Overview</td><td><code>POST /overview</code></td><td>ForecastOverview table</td></tr>
+    <tr><td>Review Status Update</td><td><code>PATCH /overview/review-status</code></td><td>Inline status edit</td></tr>
+    <tr><td>Adjustments CRUD</td><td>Multiple under <code>/adjustments</code></td><td>ForecastAdjustments module</td></tr>
+  </table>
+
+  
+  <h2>Key Data Flow</h2>
+  <div class="info-block">
+    <strong>Component → dispatch(action) → Saga watches → forecastService.* (Axios) → dispatch(successAction) → Redux store → useSelector in component</strong>
+  </div>
+  <p>Mock data is available in <code>src/services/mockData/</code> for offline development.</p>
+
+  
+  <h2>Source Tree Highlights</h2>
+  <table>
+    <tr><th>Path</th><th>Purpose</th></tr>
+    <tr><td><code>src/components/</code></td><td>All feature UI components, one folder per module</td></tr>
+    <tr><td><code>src/features/</code></td><td>Redux slices (forecastInsightsSlice, mainSlice, etc.)</td></tr>
+    <tr><td><code>src/store/saga.ts</code></td><td>Root saga with all side-effect workers</td></tr>
+    <tr><td><code>src/services/</code></td><td>Axios service wrappers (forecastService, authService, chatService)</td></tr>
+    <tr><td><code>src/types/globalTypes.tsx</code></td><td>Central TypeScript interfaces (~700 lines)</td></tr>
+    <tr><td><code>src/Utilities/</code></td><td>Formatters, date utils, meter chart builder, debounce, i18n, XLSX download</td></tr>
+    <tr><td><code>src/contexts/</code></td><td>ForecastInfoContext, ThemeContext wrappers</td></tr>
+    <tr><td><code>src/styles/</code></td><td>Global SCSS tokens and overrides</td></tr>
+    <tr><td><code>k8s/ · helm/</code></td><td>Kubernetes manifests + Helm chart for IKS deployment</td></tr>
+  </table>
+
+  
+  <h2>Build &amp; Deployment</h2>
+  <ul>
+    <li><code>npm run dev</code> — Vite dev server (Node ≥ 20.19 required)</li>
+    <li><code>npm run build:docker</code> — production Vite bundle → <code>dist/</code></li>
+    <li><code>docker buildx build</code> — wraps <code>dist/</code> in nginx image</li>
+    <li>Pushed to <strong>IBM Container Registry</strong> (<code>us.icr.io/ibm-askfin-tff-test/…</code>)</li>
+    <li>Deployed via <code>helm upgrade --install</code> to the <strong>dpai</strong> namespace on IKS</li>
+  </ul>
+
+  
+  <h2>Current Branch State (dev-saumya/TFF-816)</h2>
+  <div class="warn-block">
+    <strong>Stashed local change:</strong> <code>ForecastCardView.tsx</code> has uncommitted edits that were stashed before the merge from <code>dev</code>. Run <code>git stash pop</code> to restore them (may require conflict resolution).
+  </div>
+
+  <p><strong>Merged from dev (fe1ad24 → 9e04c86):</strong></p>
+  <ul>
+    <li>New EP-0/1/2/4 endpoints wired into Redux + Saga (<code>getCurrentPeriod</code>, <code>getReviewStatusSummary</code>, <code>getPerfStatusSummary</code>)</li>
+    <li><code>ForecastInsights</code> now reads review status counts from the EP-1 API array response</li>
+    <li><code>ForecastSummary</code> type aligned with <code>GET /home</code> response shape</li>
+    <li>Perf status summary for "Forecast Performance" card sourced from EP-2</li>
+    <li>TS narrowing fix on <code>perfStatusSummary</code> null check</li>
+    <li>New <strong>Forecast Details</strong> sub-module added (<code>Accuracy</code>, <code>Diagnostic</code>, <code>Explainability</code>, <code>ModelDetails</code>)</li>
+    <li>Significant SCSS updates across ForecastInsights, ForecastReview, ForecastCardView, DimensionHierarchy</li>
+  </ul>
+
+  
+  <h2>Known Gaps / Coming Soon</h2>
+  <ul>
+    <li>Chat interface currently uses <strong>mock data</strong> — real LLM backend integration pending</li>
+    <li><strong>Scenario Analysis</strong> and <strong>Report Builder</strong> routes are stubbed/disabled</li>
+    <li>W3ID SSO integration not yet implemented</li>
+    <li>Filter and zoom-level persistence across navigation is pending</li>
+    <li>"Actions to Perform" tab on Forecast Insights shows an <em>EmptyState</em> placeholder</li>
+  </ul>
+
+  <footer>Made with IBM Bob</footer>
+</div>
+</body>
+</html>

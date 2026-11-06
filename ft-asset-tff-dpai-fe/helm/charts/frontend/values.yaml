@@ -1,0 +1,112 @@
+# Default values for the frontend (Development).
+# The SPA is built to static assets and served by nginx on port 80. Its runtime
+# API config is RELATIVE (/api, /ws) — same-origin calls proxied by the Ingress to
+# the backend services in the same namespace. So the image is env-agnostic; only the
+# Ingress host differs per environment. No runtime secrets (static SPA).
+namespace: dpai
+environment: dev
+
+replicaCount: 1
+
+image:
+  repository: us.icr.io/askfin-tff-dev/ft-asset-tff-dpai-fe/frontend
+  pullPolicy: IfNotPresent
+  tag: latest
+
+imagePullSecrets:
+  - name: icr-pull-secret
+
+service:
+  type: ClusterIP
+  port: 80
+  targetPort: http
+  name: http
+  sessionAffinity: ClientIP
+
+resources:
+  requests:
+    memory: "128Mi"
+    cpu: "100m"
+  limits:
+    memory: "1Gi"
+    cpu: "1000m"
+
+livenessProbe:
+  path: /health
+  port: http
+  initialDelaySeconds: 10
+  periodSeconds: 30
+  timeoutSeconds: 5
+  failureThreshold: 3
+
+readinessProbe:
+  path: /health
+  port: http
+  initialDelaySeconds: 5
+  periodSeconds: 10
+  timeoutSeconds: 3
+  failureThreshold: 3
+
+labels:
+  app: frontend
+  component: frontend
+
+# Non-secret runtime config (envFrom configMap). VITE_* build-time config is baked
+# into the image at build; these are only container-level runtime hints.
+configMap:
+  NODE_ENV: "production"
+
+# Ingress: single host serves the SPA at "/" and proxies /api and /ws to the
+# backend services (same namespace). Private ingress class → VPN-only access.
+ingress:
+  enabled: true
+  className: private-iks-k8s-nginx
+  host: frontend.iks-askfin-tff-dev-7f4d45b24690a2b8132099c3d4174cc9-0000.us-south.containers.appdomain.cloud
+  tls:
+    enabled: true
+    secretName: iks-askfin-tff-dev-7f4d45b24690a2b8132099c3d4174cc9-0000
+  annotations:
+    nginx.ingress.kubernetes.io/backend-protocol: "HTTP"
+    nginx.ingress.kubernetes.io/force-ssl-redirect: "true"
+    nginx.ingress.kubernetes.io/proxy-body-size: "10m"
+    nginx.ingress.kubernetes.io/proxy-read-timeout: "3600"
+    nginx.ingress.kubernetes.io/proxy-send-timeout: "3600"
+    nginx.ingress.kubernetes.io/proxy-connect-timeout: "60"
+    # httpOnly cookie-based auth affinity
+    nginx.ingress.kubernetes.io/affinity: "cookie"
+    nginx.ingress.kubernetes.io/session-cookie-name: "route"
+    nginx.ingress.kubernetes.io/session-cookie-path: "/"
+    # CORS for httpOnly cookies + WebSocket upgrade
+    nginx.ingress.kubernetes.io/cors-allow-credentials: "true"
+    nginx.ingress.kubernetes.io/enable-cors: "true"
+    nginx.ingress.kubernetes.io/configuration-snippet: |
+      proxy_set_header Upgrade $http_upgrade;
+      proxy_set_header Connection "upgrade";
+  # Backend services (same namespace) the ingress proxies API/WS paths to.
+  backends:
+    auth:
+      name: auth-service
+      port: 8000
+    chatbot:
+      name: chatbot-service
+      port: 8001
+    forecast:
+      name: forecast-service
+      port: 8002
+
+podAnnotations: {}
+nodeSelector: {}
+tolerations: []
+# Spread replicas across nodes
+affinity:
+  podAntiAffinity:
+    preferredDuringSchedulingIgnoredDuringExecution:
+      - weight: 100
+        podAffinityTerm:
+          labelSelector:
+            matchExpressions:
+              - key: app.kubernetes.io/name
+                operator: In
+                values:
+                  - frontend
+          topologyKey: kubernetes.io/hostname

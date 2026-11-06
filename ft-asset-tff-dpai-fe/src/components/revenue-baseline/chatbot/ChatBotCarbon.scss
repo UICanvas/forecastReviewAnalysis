@@ -1,0 +1,122 @@
+@use '../../../styles/tokens' as *;
+
+.chat-custom-element-sidebar {
+  width: 100%;
+  height: 100%;
+  display: block;
+  
+  // Ensure the chat takes full height and width of its container
+  cds-aichat-react {
+    width: 100%;
+    height: 100%;
+    display: block;
+    
+    // Use CSS custom properties to control icon visibility
+    --cds--ai-chat-header-menu-button-display: flex;
+    --cds--ai-chat-header-minimize-button-display: flex;
+  }
+
+  // Workspace panel host container: must be relative so the maximized
+  // workspace (position:absolute; inset:0) fills the chat shell, not the page.
+  [slot='workspacePanelElement'],
+  [data-slot='workspacePanelElement'] {
+    position: relative;
+  }
+
+  // Override chat bubble rounded corners to sharp edges
+  // Using CSS custom properties for Carbon AI Chat component
+  --chat-message-border-radius: 0;
+  --chat-bubble-border-radius: 0;
+  
+  // Deep selector for shadow DOM elements
+  ::part(message-bubble) {
+    border-radius: 0 !important;
+  }
+
+  // Target message containers
+  :deep(.cds--chat-message),
+  :deep(.cds--chat-message-user),
+  :deep(.cds--chat-message-bot) {
+    border-radius: 0 !important;
+    
+    .cds--chat-message-content {
+      border-radius: 0 !important;
+    }
+  }
+
+  // Global override for all chat bubbles
+  * {
+    &[class*="message"],
+    &[class*="bubble"],
+    &[class*="chat-message"] {
+      border-radius: 0 !important;
+    }
+  }
+}
+
+// Custom history panel styles
+.custom-history-panel {
+  padding: 16px;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+
+  .history-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 16px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid $border-subtle;
+
+    h3 {
+      font-size: 20px;
+      font-weight: 400;
+      line-height: 26px;
+      margin: 0;
+      color: $text-primary;
+    }
+
+    .history-close-button {
+      background: transparent;
+      border: none;
+      padding: 4px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: $text-primary;
+      transition: background-color 0.15s ease;
+      border-radius: 4px;
+
+      &:hover {
+        background-color: $layer-hover;
+      }
+
+      &:focus {
+        outline: 2px solid $focus;
+        outline-offset: 2px;
+      }
+    }
+  }
+
+  .history-content {
+    flex: 1;
+    overflow-y: auto;
+    
+    p {
+      font-size: 14px;
+      line-height: 20px;
+      color: $text-secondary;
+      margin-bottom: 8px;
+    }
+  }
+}
+
+// Styles for the history writeable element (from ChatHistoryExample.css)
+[slot="historyPanelElement"] {
+  box-sizing: border-box;
+  block-size: 100%;
+}
+
+// Made with Bob

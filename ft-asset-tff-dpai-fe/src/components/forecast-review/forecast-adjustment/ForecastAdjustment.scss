@@ -1,0 +1,272 @@
+@use "@carbon/react/scss/spacing" as *;
+@use "@carbon/react/scss/type" as *;
+@use "@carbon/react/scss/theme" as *;
+
+.forecast-adjustment {
+  display: flex;
+  align-items: stretch;
+  // Fill remaining viewport height below the page header so only the right
+  // panel scrolls — the left sidenav stays fixed in view.
+  height: calc(100vh - var(--fa-header-offset, 220px));
+  overflow: hidden;
+
+  // ── Left sidenav ──────────────────────────────────────────────────
+  .fa-sidenav {
+    width: 200px;
+    flex-shrink: 0;
+    background-color: $background;
+    border-right: 1px solid $border-subtle;
+    display: flex;
+    flex-direction: column;
+    padding-top: $spacing-03;
+    // Sidenav doesn't scroll — it stays static while fa-content scrolls
+    overflow-y: auto;
+    height: 100%;
+  }
+
+  .fa-sidenav__item {
+    display: block;
+    width: 100%;
+    text-align: left;
+    background: none;
+    border: none;
+    border-left: 3px solid transparent;
+    padding: $spacing-04 $spacing-05;
+    @include type-style("body-short-01");
+    color: $text-secondary;
+    cursor: pointer;
+
+    &:hover {
+      background-color: $layer-hover-01;
+      color: $text-primary;
+    }
+
+    &--active {
+      border-left-color: $interactive;
+      color: $text-primary;
+      background-color: $layer-selected-01;
+      font-weight: 600;
+    }
+  }
+
+  // ── Main content ──────────────────────────────────────────────────
+  .fa-content {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    // Only this panel scrolls — the sidenav stays put
+    overflow-y: auto;
+    // Leave room at the bottom so content is not hidden behind the fixed 80px action bar
+    padding-bottom: 5rem;
+  }
+
+  // ── Collapsible section ───────────────────────────────────────────
+  .fa-section {
+    border-bottom: 1px solid $border-subtle;
+  }
+
+  .fa-section__header {
+    display: flex;
+    align-items: center;
+    gap: $spacing-03;
+    width: 100%;
+    background: none;
+    border: none;
+    padding: $spacing-04 $spacing-05;
+    @include type-style("heading-compact-01");
+    color: $text-primary;
+    cursor: pointer;
+    text-align: left;
+
+    &:hover {
+      background-color: $layer-hover;
+    }
+
+    svg {
+      flex-shrink: 0;
+      fill: $text-secondary;
+    }
+  }
+
+  .fa-section__body {
+    padding: $spacing-05 $spacing-06;
+    background-color: $background;
+  }
+
+  // When an accordion section is collapsed, hide the body without unmounting it
+  // so all child component state is preserved across open/close cycles.
+  .fa-section__body--hidden {
+    display: none;
+  }
+
+  @media (min-width: 672px) {
+    .fa-section__body {
+      padding-inline: $spacing-07;
+    }
+  }
+
+  .fa-section__body--empty {
+    padding: $spacing-07;
+  }
+
+  .fa-placeholder-text {
+    @include type-style("body-short-01");
+    color: $text-secondary;
+  }
+
+  // ── Bottom action bar ─────────────────────────────────────────────
+  .fa-action-bar {
+    position: fixed;
+    bottom: 0;
+    // Align with the left edge of the sidenav (200px sidenav + 48px shell nav)
+    left: 248px;
+    // When the chat panel is open, var(--chat-panel-width) is set on the
+    // .main-content-wrapper ancestor; fall back to 0px when chat is closed.
+    right: var(--chat-panel-width, 0px);
+    z-index: 100;
+    display: flex;
+    justify-content: space-between;
+    align-items: stretch;   // children stretch to full 80px height
+    padding: 0;             // no bar-level padding — button carries its own
+    height: 5rem;           // 80px
+    background-color: $background;
+    border-top: 1px solid $border-subtle;
+  }
+
+  // Right-side action buttons group
+  .fa-action-bar__actions {
+    display: flex;
+    align-items: center;
+    gap: 0;
+    // Right edge padding from the design spec (32px)
+    padding-inline-end: $spacing-07;
+  }
+
+  // "View adjustment history" button — Figma spec:
+  // padding: 16px 16px 46px 16px | gap: 8px | align-items: flex-start | align-self: stretch
+  .fa-action-bar__history-btn.cds--btn--ghost {
+    // Stretch to full bar height
+    align-self: stretch;
+    height: 100%;
+    max-inline-size: none;
+
+    // Figma padding: top 16 | right 16 | bottom 46 | left 16
+    padding: $spacing-05 $spacing-05 2.875rem $spacing-05; // 16px 16px 46px 16px
+
+    // Internal layout from Figma
+    display: inline-flex;
+    flex-direction: row;
+    align-items: flex-start;
+    justify-content: flex-start;
+    gap: $spacing-03; // 8px
+
+    // Transparent background with multiply blend
+    background: transparent;
+    background-blend-mode: multiply;
+
+    // Right border separating it from the spacer area
+    border-right: 1px solid $border-subtle;
+    border-left: none;
+    border-top: none;
+    border-bottom: none;
+
+    color: $link-primary;
+
+    &:hover {
+      color: $link-primary-hover;
+      background-color: $background-hover;
+    }
+  }
+
+  // "Reset adjustments" button — Figma spec:
+  // padding: 16px 64px 46px 16px | flex-direction: column | align-items: flex-start | align-self: stretch
+  .fa-action-bar__reset-btn.cds--btn--secondary {
+    align-self: stretch;
+    height: 100%;
+    max-inline-size: none;
+    margin-right: 0.1rem;
+
+    // Figma padding: top 16 | right 64 | bottom 46 | left 16
+    padding: $spacing-05 $spacing-09 2.875rem $spacing-05; // 16px 64px 46px 16px
+
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+
+    // Figma background token
+    background: var(--Button-button-secondary, #6F6F6F);
+  }
+
+  // "Apply adjustments" button — Figma spec:
+  // padding: 16px 64px 46px 16px | flex-direction: column | align-items: flex-start | align-self: stretch
+  .fa-action-bar__apply-btn.cds--btn--primary {
+    align-self: stretch;
+    height: 100%;
+    max-inline-size: none;
+
+    // Figma padding: top 16 | right 64 | bottom 46 | left 16
+    padding: $spacing-05 $spacing-09 2.875rem $spacing-05; // 16px 64px 46px 16px
+
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+
+    // Figma background token
+    background: var(--Button-button-primary, #0F62FE);
+  }
+
+  // "Save as draft" button — Figma spec:
+  // padding: 16px 64px 46px 16px | flex-direction: column | align-items: flex-start | align-self: stretch
+  .fa-action-bar__save-btn.cds--btn--secondary {
+    align-self: stretch;
+    height: 100%;
+    max-inline-size: none;
+    margin-right: 0.1rem;
+
+    // Figma padding: top 16 | right 64 | bottom 46 | left 16
+    padding: $spacing-05 $spacing-09 2.875rem $spacing-05; // 16px 64px 46px 16px
+
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+
+    // Figma background token
+    background: var(--Button-button-secondary, #6F6F6F);
+  }
+
+  // When the sidenav is hidden (≤1055px) the bar should start at the shell edge
+  @media (max-width: 1055px) {
+    .fa-action-bar {
+      left: 48px;
+    }
+  }
+
+  // ── Responsive ───────────────────────────────────────────────────
+  // Hide the sidenav on tablet (md, 672px–1055px) and mobile (< 672px)
+  @media (max-width: 1055px) {
+    .fa-sidenav {
+      display: none;
+    }
+  }
+}
+
+// Hide the action bar when chat is open and full-screen (≤1055px).
+// Must be outside .forecast-adjustment so the ancestor selector
+// .main-content-wrapper:has(.chat-bot-container--visible) resolves correctly.
+@media (max-width: 1055px) {
+  .main-content-wrapper:has(.chat-bot-container--visible) .fa-action-bar {
+    display: none;
+  }
+}
+
+// ── Full-page loading overlay ─────────────────────────────────────────
+.fa-page-loader {
+  position: fixed;
+  inset: 0;
+  z-index: 9000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: rgba(0, 0, 0, 0.5);
+}

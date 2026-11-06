@@ -1,0 +1,42 @@
+@use '@carbon/react/scss/spacing' as *;
+@use '@carbon/react/scss/theme' as *;
+@use '@carbon/react/scss/type' as *;
+
+.error-message {
+  padding: $spacing-05;
+  background-color: $support-error-inverse;
+  border-left: 4px solid $support-error;
+  border-radius: 4px;
+  margin: $spacing-03 0;
+}
+
+.error-header {
+  display: flex;
+  align-items: center;
+  gap: $spacing-03;
+  margin-bottom: $spacing-03;
+}
+
+.error-icon {
+  fill: $support-error;
+  flex-shrink: 0;
+}
+
+.error-title {
+  @include type-style('heading-compact-01');
+  color: $text-error;
+  font-weight: 600;
+}
+
+.error-code {
+  @include type-style('label-01');
+  color: $text-secondary;
+}
+
+.error-content {
+  @include type-style('body-short-01');
+  color: $text-primary;
+  line-height: 1.5;
+}
+
+// Made with Bob

@@ -1,0 +1,519 @@
+@use '@carbon/react/scss/spacing' as *;
+@use '@carbon/react/scss/type' as *;
+@use '@carbon/react/scss/breakpoint' as *;
+@use '../../styles/tokens' as *;
+
+// ─────────────────────────────────────────────────────────────
+// Page shell
+// Fills the content-area (flex:1 child of .content-area).
+// Acts as a flex column: grid on top, footer pinned below.
+// overflow: hidden so nothing bleeds outside.
+// ─────────────────────────────────────────────────────────────
+.login-new-page {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  background-color: $layer-background-02;
+  color: $text-primary;
+  overflow: hidden;
+}
+
+// ─────────────────────────────────────────────────────────────
+// Main content row — flex:1 fills all space above the footer.
+// min-height:0 allows it to shrink inside the flex column.
+// Both panels stretch to the same height via align-items:stretch.
+// ─────────────────────────────────────────────────────────────
+.login-new-grid {
+  display: flex;
+  flex-direction: row;
+  flex: 1;
+  min-height: 0;
+  width: 100%;
+  align-items: stretch;
+}
+
+// ─────────────────────────────────────────────────────────────
+// Left panel — scrolls its own content with a hidden scrollbar.
+// This gives the user a "page scroll" feel on the form side
+// while keeping the footer 100% wide and always visible.
+// ─────────────────────────────────────────────────────────────
+.login-new-left {
+  width: 400px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  padding: $spacing-10 $spacing-05 $spacing-09 $spacing-07;
+  background-color: $layer-background-02;
+  box-sizing: border-box;
+  // Scroll within this panel — footer stays full-width
+  overflow-y: auto;
+  overflow-x: hidden;
+  // Hide scrollbar visually across all browsers
+  scrollbar-width: none; // Firefox
+  -ms-overflow-style: none; // IE/Edge
+
+  &::-webkit-scrollbar {
+    display: none; // Chrome/Safari/Opera
+  }
+
+  .loader-div {
+    display: flex;
+    align-items: center;
+
+    .cds--inline-loading {
+      display: unset;
+      align-items: unset;
+      inline-size: unset;
+      min-block-size: unset;
+    }
+  }
+}
+
+// ─────────────────────────────────────────────────────────────
+// Form container — sits inside the left panel
+// ─────────────────────────────────────────────────────────────
+.login-new-form-container {
+  width: 100%;
+  box-sizing: border-box;
+}
+
+// ─────────────────────────────────────────────────────────────
+// Title
+// ─────────────────────────────────────────────────────────────
+.login-new-title {
+  @include type-style('heading-04');
+  color: $text-primary;
+  margin-bottom: $spacing-05;
+  word-break: break-word;
+  hyphens: auto;
+}
+
+// Separator below title
+.login-title-separator {
+  width: 100%;
+  border: none;
+  border-top: 1px solid var(--cds-border-subtle-01);
+  margin: 0 0 $spacing-07 0;
+}
+
+// ─────────────────────────────────────────────────────────────
+// Form layout
+// ─────────────────────────────────────────────────────────────
+.login-new-form {
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-05;
+
+  .form-field {
+    margin-bottom: $spacing-03;
+
+    &.checkbox-field {
+      margin-top: $spacing-03;
+      margin-bottom: 0;
+    }
+  }
+
+  .login-new-button {
+    margin-top: $spacing-05;
+    width: 100%;
+    max-inline-size: 100%;
+  }
+
+  .cds--select,
+  .cds--text-input,
+  .cds--password-input {
+    margin-bottom: 0;
+  }
+
+  .cds--checkbox-wrapper {
+    margin-bottom: 0;
+  }
+}
+
+// Separator above forgot-ID section
+.login-forgot-separator {
+  width: 100%;
+  border: none;
+  border-top: 1px solid var(--cds-border-subtle-01);
+  margin: $spacing-05 0;
+}
+
+// ─────────────────────────────────────────────────────────────
+// Forgot ID link
+// ─────────────────────────────────────────────────────────────
+.login-forgot-link {
+  display: block;
+  font-size: 0.875rem;
+  color: var(--cds-link-primary);
+  text-decoration: none;
+  margin-bottom: $spacing-05;
+
+  &:hover {
+    text-decoration: underline;
+    color: var(--cds-link-primary-hover);
+  }
+
+  &:focus {
+    outline: 2px solid $focus;
+    outline-offset: 2px;
+  }
+}
+
+// ─────────────────────────────────────────────────────────────
+// Right panel — illustration
+// flex:1 fills all remaining width. position:relative is the
+// containing block for the absolutely-pinned illustration.
+// No sticky, no fixed — those break the footer width.
+// ─────────────────────────────────────────────────────────────
+.login-new-right {
+  flex: 1;
+  position: relative;
+  overflow: hidden;
+  background-color: $layer-background-02;
+}
+
+.illustration {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+  object-position: center center;
+}
+
+// ─────────────────────────────────────────────────────────────
+// Remember me row
+// ─────────────────────────────────────────────────────────────
+.remember-me-row {
+  display: flex;
+  align-items: center;
+  gap: $spacing-03;
+
+  .cds--checkbox-wrapper {
+    flex: unset;
+  }
+}
+
+// ─────────────────────────────────────────────────────────────
+// Forgot ID block
+// ─────────────────────────────────────────────────────────────
+.forgot-div {
+  @include type-style('body-compact-01');
+  display: flex;
+  gap: 5px;
+  flex-flow: column;
+  color: $text-primary;
+
+  a {
+    font-size: 13px;
+    margin-bottom: 0;
+  }
+}
+
+// ─────────────────────────────────────────────────────────────
+// Footer — always full 100% width, never overlapped.
+// flex-shrink:0 prevents it from shrinking inside the
+// flex column. No special tricks needed because no child
+// of .login-new-page uses sticky/fixed positioning.
+// ─────────────────────────────────────────────────────────────
+.login-new-footer {
+  background-color: $background;
+  padding: $spacing-05 $spacing-07;
+  border-top: 1px solid var(--cds-border-subtle);
+  width: 100%;
+  flex-shrink: 0;
+  box-sizing: border-box;
+
+  .outer-div {
+    width: 100%;
+
+    .inner-div {
+      display: flex;
+      flex-direction: row;
+      align-items: center;
+      flex-wrap: wrap;
+      padding-left: 0;
+    }
+  }
+
+  .footer-links {
+    display: flex;
+    gap: $spacing-05;
+    flex-wrap: wrap;
+    align-items: center;
+
+    .footer-link {
+      @include type-style('body-short-01');
+      color: var(--cds-text-secondary);
+      text-decoration: none;
+      transition: color 0.2s ease;
+      white-space: nowrap;
+
+      &:hover {
+        color: $text-primary;
+        text-decoration: underline;
+      }
+
+      &:focus {
+        outline: 2px solid $focus;
+        outline-offset: 2px;
+      }
+    }
+  }
+
+  .footer-separator {
+    width: 100%;
+    border: none;
+    border-top: 1px solid var(--cds-border-subtle-01);
+    display: none;
+  }
+
+  .footer-powered {
+    @include type-style('body-short-01');
+    color: var(--cds-text-secondary);
+    margin-left: auto;
+    white-space: nowrap;
+  }
+}
+
+// ─────────────────────────────────────────────────────────────
+// Carbon component theme overrides
+// ─────────────────────────────────────────────────────────────
+.login-new-page {
+
+  .cds--select-input,
+  .cds--text-input,
+  .cds--text-input__field-wrapper input {
+    background-color: $field-02;
+    color: $text-primary;
+    border-bottom-color: $border-subtle;
+
+    &:focus {
+      border-bottom-color: var(--cds-focus);
+    }
+  }
+
+  .cds--label {
+    color: $text-secondary;
+  }
+
+  .cds--checkbox-label {
+    color: $text-primary;
+  }
+}
+
+// ─────────────────────────────────────────────────────────────
+// RESPONSIVE BREAKPOINTS
+// lg+ (≥1056px): sidebar scrolls, image fills the rest
+// md  (672–1055px): full-width form, image hidden, page scrolls
+// sm  (<672px): full-width form, image hidden, page scrolls
+// ─────────────────────────────────────────────────────────────
+
+// ── xlg / max — wider screens
+@include breakpoint('xlg') {
+  .login-new-left {
+    width: 480px;
+  }
+
+  .login-new-title {
+    @include type-style('heading-05');
+  }
+}
+
+// ── lg (1056px – 1311px)
+@include breakpoint-between('lg', 'xlg') {
+  .login-new-left {
+    width: 420px;
+    padding: $spacing-10 $spacing-07 $spacing-09;
+  }
+}
+
+// ── md (672px – 1055px): single column, image hidden
+// Switch .login-new-page to be the scroll container so the
+// full-width single-column form scrolls as a page.
+@include breakpoint-between('md', 'lg') {
+  .login-new-page {
+    overflow-y: auto;
+    overflow-x: hidden;
+    justify-content: space-between;
+  }
+
+  .login-new-grid {
+    flex-direction: column;
+    flex: unset;
+    min-height: unset;
+    align-items: flex-start;
+  }
+
+  .login-new-left {
+    width: 100%;
+    padding: $spacing-09 $spacing-07 $spacing-08;
+    align-items: center;
+    // Allow natural height — page scrolls
+    overflow: visible;
+    height: auto;
+  }
+
+  .login-new-form-container {
+    max-width: 480px;
+    width: 100%;
+  }
+
+  .login-new-title {
+    @include type-style('heading-04');
+  }
+
+  .login-new-right {
+    display: none;
+  }
+
+  .login-new-footer {
+    padding: $spacing-05 $spacing-06;
+
+    .inner-div {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: $spacing-03;
+    }
+
+    .footer-links {
+      gap: $spacing-04;
+    }
+
+    .footer-separator {
+      display: block;
+    }
+
+    .footer-powered {
+      margin-left: 0;
+    }
+  }
+}
+
+// ── sm (<672px): single column, image hidden
+@include breakpoint-down('md') {
+  .login-new-page {
+    overflow-y: auto;
+    overflow-x: hidden;
+    justify-content: space-between;
+  }
+
+  .login-new-grid {
+    flex-direction: column;
+    flex: unset;
+    min-height: unset;
+    align-items: flex-start;
+  }
+
+  .login-new-left {
+    width: 100%;
+    padding: $spacing-07 $spacing-05 $spacing-07;
+    align-items: center;
+    overflow: visible;
+    height: auto;
+  }
+
+  .login-new-form-container {
+    max-width: 100%;
+    width: 100%;
+  }
+
+  .login-new-title {
+    @include type-style('heading-03');
+    margin-bottom: $spacing-05;
+  }
+
+  .login-new-form {
+    gap: $spacing-04;
+
+    .form-field {
+      margin-bottom: $spacing-02;
+
+      &.checkbox-field {
+        margin-top: $spacing-02;
+        margin-bottom: $spacing-03;
+      }
+    }
+
+    .login-new-button {
+      margin-top: $spacing-04;
+    }
+  }
+
+  .login-new-right {
+    display: none;
+  }
+
+  .login-new-footer {
+    padding: $spacing-04 $spacing-05;
+
+    .inner-div {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: $spacing-03;
+    }
+
+    .footer-links {
+      gap: $spacing-03;
+      flex-wrap: wrap;
+    }
+
+    .footer-separator {
+      display: block;
+    }
+
+    .footer-powered {
+      margin-left: 0;
+    }
+  }
+}
+
+// ── Very small (≤320px)
+@media (max-width: 320px) {
+  .login-new-left {
+    padding: $spacing-06 $spacing-04 $spacing-06;
+  }
+
+  .login-new-title {
+    @include type-style('heading-02');
+    margin-bottom: $spacing-04;
+  }
+
+  .login-new-form {
+    gap: $spacing-03;
+
+    .form-field {
+      margin-bottom: $spacing-02;
+
+      &.checkbox-field {
+        margin-top: $spacing-02;
+        margin-bottom: $spacing-02;
+      }
+    }
+
+    .login-new-button {
+      margin-top: $spacing-03;
+    }
+  }
+
+  .login-new-footer {
+    padding: $spacing-03 $spacing-04;
+
+    .footer-links {
+      flex-direction: column;
+      gap: $spacing-03;
+      align-items: baseline;
+    }
+
+    .inner-div {
+      gap: $spacing-02;
+    }
+
+    .footer-powered {
+      @include type-style('label-01');
+    }
+  }
+}

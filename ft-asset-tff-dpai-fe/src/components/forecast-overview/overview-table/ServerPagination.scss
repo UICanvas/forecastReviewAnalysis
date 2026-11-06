@@ -1,0 +1,170 @@
+@use '../../../styles/tokens' as *;
+
+// Scroll wrapper — allows horizontal scroll on small screens
+// without wrapping pagination items onto a second line
+.server-pagination-scroll {
+    overflow-x: auto;
+    overflow-y: visible;
+    background-color: var(--cds-layer);
+    border-top: 1px solid var(--cds-border-subtle);
+
+    // Hide scrollbar visually but keep it functional
+    scrollbar-width: none;
+    &::-webkit-scrollbar { display: none; }
+}
+
+.server-pagination {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    // No flex-wrap — items stay on one line; outer scroll wrapper handles overflow
+    flex-wrap: nowrap;
+    gap: 0;
+    height: 3rem;
+    min-width: max-content; // prevents shrinking below natural width
+    padding: 0 1rem;
+    background-color: var(--cds-layer);
+
+    &__left,
+    &__right {
+        display: flex;
+        align-items: center;
+        gap: 0;
+        height: 100%;
+    }
+
+    &__label {
+        font-size: 0.875rem;
+        color: var(--cds-text-secondary);
+        white-space: nowrap;
+        user-select: none;
+        padding: 0 0.75rem;
+    }
+
+    &__range {
+        font-size: 0.875rem;
+        color: var(--cds-text-secondary);
+        white-space: nowrap;
+        padding-left: 0.75rem;
+        border-left: 1px solid var(--cds-border-subtle);
+    }
+
+    // Items-per-page select — matches Carbon's inline select visual
+    &__select {
+        height: 3rem;
+        min-width: 4.5rem;
+        padding: 0 2rem 0 0.75rem;
+        font-size: 0.875rem;
+        color: var(--cds-text-primary);
+        background-color: var(--cds-layer);
+        border: none;
+        border-right: 1px solid var(--cds-border-subtle);
+        border-left: 1px solid var(--cds-border-subtle);
+        cursor: pointer;
+        outline: none;
+        appearance: none;
+        -webkit-appearance: none;
+        background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 16 16'%3E%3Cpath fill='%23161616' d='M8 11L3 6h10z'/%3E%3C/svg%3E");
+        background-repeat: no-repeat;
+        background-position: right 0.5rem center;
+
+        &:focus {
+            outline: 2px solid $focus;
+            outline-offset: -2px;
+        }
+    }
+
+    // Prev / Next icon buttons
+    &__btn {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 3rem;
+        height: 3rem;
+        padding: 0;
+        background: transparent;
+        border: none;
+        border-left: 1px solid var(--cds-border-subtle);
+        cursor: pointer;
+        color: var(--cds-text-primary);
+
+        &:hover:not(:disabled) {
+            background-color: var(--cds-layer-hover);
+        }
+
+        &:focus-visible {
+            outline: 2px solid $focus;
+            outline-offset: -2px;
+        }
+
+        &:disabled {
+            color: var(--cds-text-disabled);
+            cursor: not-allowed;
+        }
+    }
+}
+
+// ---- Page combobox (autocomplete) ----
+
+.sp-combobox {
+    position: relative;
+    height: 3rem;
+    border-left: 1px solid var(--cds-border-subtle);
+    border-right: 1px solid var(--cds-border-subtle);
+
+    &__input {
+        width: 5rem;
+        height: 3rem;
+        padding: 0 0.75rem;
+        font-size: 0.875rem;
+        text-align: center;
+        color: var(--cds-text-primary);
+        background-color: var(--cds-layer);
+        border: none;
+        outline: none;
+        cursor: text;
+
+        &::placeholder {
+            color: var(--cds-text-placeholder);
+        }
+
+        &:focus {
+            outline: 2px solid $focus;
+            outline-offset: -2px;
+        }
+    }
+
+    &__list {
+        position: absolute;
+        // open upward — sits above the pagination bar
+        bottom: calc(100% + 2px);
+        left: 0;
+        min-width: 100%;
+        max-height: 18rem; // 8 options × 2.25rem each
+        overflow-y: auto;
+        margin: 0;
+        padding: 0;
+        list-style: none;
+        background-color: var(--cds-layer);
+        border: 1px solid var(--cds-border-subtle);
+        box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15);
+        z-index: 9999;
+    }
+
+    &__option {
+        padding: 0.5rem 0.75rem;
+        font-size: 0.875rem;
+        color: var(--cds-text-primary);
+        cursor: pointer;
+        white-space: nowrap;
+
+        &:hover {
+            background-color: var(--cds-layer-hover);
+        }
+
+        &--active {
+            background-color: var(--cds-layer-selected);
+            color: var(--cds-text-primary);
+        }
+    }
+}

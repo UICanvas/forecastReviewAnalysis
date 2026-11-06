@@ -1,0 +1,62 @@
+{{- if .Values.ingress.enabled }}
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: {{ include "frontend.fullname" . }}
+  namespace: {{ .Values.namespace }}
+  labels:
+    {{- include "frontend.labels" . | nindent 4 }}
+  {{- with .Values.ingress.annotations }}
+  annotations:
+    {{- toYaml . | nindent 4 }}
+  {{- end }}
+spec:
+  ingressClassName: {{ .Values.ingress.className }}
+  rules:
+    - host: {{ .Values.ingress.host }}
+      http:
+        paths:
+          # ---- API/WS routes proxied to backend services (same namespace) ----
+          - path: /api/auth
+            pathType: Prefix
+            backend:
+              service:
+                name: {{ .Values.ingress.backends.auth.name }}
+                port:
+                  number: {{ .Values.ingress.backends.auth.port }}
+          - path: /api/conversations
+            pathType: Prefix
+            backend:
+              service:
+                name: {{ .Values.ingress.backends.chatbot.name }}
+                port:
+                  number: {{ .Values.ingress.backends.chatbot.port }}
+          - path: /api/v1/forecast
+            pathType: Prefix
+            backend:
+              service:
+                name: {{ .Values.ingress.backends.forecast.name }}
+                port:
+                  number: {{ .Values.ingress.backends.forecast.port }}
+          - path: /ws
+            pathType: Prefix
+            backend:
+              service:
+                name: {{ .Values.ingress.backends.chatbot.name }}
+                port:
+                  number: {{ .Values.ingress.backends.chatbot.port }}
+          # ---- SPA catch-all (must be last) ----
+          - path: /
+            pathType: Prefix
+            backend:
+              service:
+                name: {{ include "frontend.fullname" . }}
+                port:
+                  number: {{ .Values.service.port }}
+  {{- if .Values.ingress.tls.enabled }}
+  tls:
+    - hosts:
+        - {{ .Values.ingress.host }}
+      secretName: {{ .Values.ingress.tls.secretName }}
+  {{- end }}
+{{- end }}

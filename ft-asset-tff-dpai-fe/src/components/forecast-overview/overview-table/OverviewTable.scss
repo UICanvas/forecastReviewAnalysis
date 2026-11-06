@@ -1,0 +1,76 @@
+@use '../../../styles/tokens' as *;
+
+.overview-table-component {
+
+    .cds--data-table-container {
+        overflow-x: auto;
+        overflow-y: visible;
+    }
+
+    .cds--data-table-content {
+        overflow-x: auto;
+        overflow-y: visible;
+    }
+
+    th,
+    .cds--table-header-label {
+        overflow: visible !important;
+    }
+
+    .flex-header-cell {
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+        overflow: visible;
+    }
+
+    // Right-align numeric column headers
+    &.numeric-col-header .cds--table-header-label,
+    .numeric-col-header .cds--table-header-label {
+        justify-content: flex-end;
+    }
+
+    .numeric-header-content {
+        justify-content: flex-end;
+    }
+
+    // Right-align numeric cell content
+    td.numeric-col {
+        text-align: right;
+    }
+
+    .cds--tooltip-content {
+        z-index: 99999 !important;
+    }
+
+    .forecast-view-link {
+        color: $text-blue;
+        cursor: pointer;
+        text-decoration: none;
+
+        &:hover {
+            text-decoration: underline;
+        }
+    }
+
+    .cds--toolbar-content {
+        flex: 1;
+        width: 100%;
+    }
+
+    .search-with-button {
+        display: flex;
+        align-items: center;
+        gap: 0;
+        width: 100%;
+
+        .cds--text-input-wrapper {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .cds--text-input {
+            border-right: none;
+        }
+    }
+}

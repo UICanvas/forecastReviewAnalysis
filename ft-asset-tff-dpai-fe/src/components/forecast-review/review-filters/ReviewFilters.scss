@@ -1,0 +1,149 @@
+@use '@carbon/react/scss/spacing' as *;
+@use '@carbon/react/scss/type' as *;
+@use '@carbon/react/scss/theme' as *;
+
+.review-filters-flyout {
+    display: flex;
+    flex-direction: column;
+    gap: $spacing-05;
+
+    .flyout-filter-row {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: $spacing-05;
+    }
+
+    .flyout-divider {
+        border: none;
+        border-top: 1px solid $layer-active-02;
+        margin: 0;
+    }
+
+    .flyout-dimensions-heading {
+        @include type-style('heading-compact-01');
+        color: $text-secondary;
+        margin: 0;
+    }
+
+    .flyout-dimensions-row {
+        .custom-nested-filterable-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: $spacing-05;
+
+            .nested-filterable-wrapper {
+                flex: 0 0 calc(50% - ($spacing-05 / 2));
+                min-width: 180px;
+                max-width: calc(50% - ($spacing-05 / 2));
+            }
+        }
+    }
+}
+
+.review-filters-component {
+    display: flex;
+    flex-direction: column;
+    gap: $spacing-05;
+    padding-bottom: $spacing-05;
+
+    // Row 1: Frequency label + switcher grouped together, right-aligned
+    .frequency-row {
+        display: flex;
+        justify-content: flex-end;
+    }
+
+    .frequency-group {
+        display: flex;
+        flex-direction: column;
+        gap: $spacing-02;
+        width: 35%;
+
+        .cds--content-switcher {
+            width: auto;
+        }
+    }
+
+    // Row 2: Metric dropdown(s) — left-aligned, fixed-width items
+    .metric-row {
+        display: flex;
+        flex-wrap: wrap;
+        gap: $spacing-05;
+
+        >* {
+            width: 220px;
+            flex-shrink: 0;
+        }
+    }
+
+    // Row 3: Dimension dropdowns + Apply Filter
+    .dimensions-row {
+        display: flex;
+    }
+
+    // Skeleton states
+    .filters-skeleton-group {
+        gap: $spacing-03;
+    }
+
+    .filters-skeleton-dimensions {
+        gap: $spacing-05;
+        flex-wrap: wrap;
+    }
+
+    .filters-skeleton-dropdown {
+        display: flex;
+        flex-direction: column;
+        gap: $spacing-02;
+        width: 220px;
+        flex-shrink: 0;
+
+        .cds--skeleton-text {
+            margin-bottom: 0;
+        }
+
+        .dropdown-skeleton {
+            width: 220px;
+            height: 2rem;
+        }
+    }
+
+    .frequency-skeleton {
+        width: 100%;
+        height: 2rem;
+    }
+
+
+    @media (max-width: 768px) {
+        .frequency-group {
+            width: 58vw;
+        }
+    }
+
+
+    // 425px - Large - Mobile
+    @media (max-width: 426px) {
+        .frequency-group {
+            width: 100vw;
+        }
+
+        .metric-row {
+            display: unset;
+
+            &>* {
+                width: unset;
+            }
+        }
+
+        .custom-nested-filterable-container {
+            display: flex;
+            gap: 1rem;
+            align-items: unset;
+            flex-flow: column;
+            width: 100%;
+
+            .nested-filterable-wrapper {
+                width: unset;
+            }
+        }
+    }
+}

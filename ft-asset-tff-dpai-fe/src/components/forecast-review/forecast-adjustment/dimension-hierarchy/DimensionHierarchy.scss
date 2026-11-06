@@ -1,0 +1,330 @@
+@use '@carbon/react/scss/spacing' as *;
+@use '@carbon/react/scss/type' as *;
+@use '@carbon/react/scss/theme' as *;
+
+.forecast-adjustment {
+
+  // ── Top row: description left, Reset right ───────────────────────
+  .fa-dim-top-row {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    margin-bottom: $spacing-04;
+  }
+
+  .fa-dim-description {
+    @include type-style('body-short-01');
+    color: $text-secondary;
+    margin: 0;
+    flex: 1;
+  }
+
+  .fa-dim-header__reset {
+    padding: 0 $spacing-03;
+  }
+
+  // ── Auto-balance toggle row — identical to MetricHierarchy .mh-toggle-row ─
+  .fa-autobalance {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: $spacing-03;
+    margin-bottom: 0.75rem;
+  }
+
+  // ── Validation error notifications ───────────────────────────────
+  .fa-error-notification {
+    width: 100%;
+    max-width: 100%;
+    margin-bottom: 0.65rem;
+
+    // Override Carbon's default fixed max-width on the inner wrapper
+    .cds--inline-notification {
+      max-width: 100%;
+      width: 100%;
+    }
+
+    // On very small screens stack the text under the icon neatly
+    @media (max-width: 479px) {
+      .cds--inline-notification__text-wrapper {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+      .cds--inline-notification__subtitle {
+        margin-inline-start: 0;
+        margin-top: $spacing-02;
+        word-break: break-word;
+      }
+    }
+  }
+
+  // ── Carbon DataTable container for dimension table ────────────────
+  .fa-dim-table-container {
+    // Remove the extra bottom border Carbon adds — pagination provides it
+    .cds--table-container {
+      border-bottom: none;
+    }
+
+    // Allow the flyout to overflow the toolbar without being clipped
+    .cds--table-toolbar,
+    .cds--toolbar-content {
+      overflow: visible;
+    }
+
+    .cds--toolbar-content .cds--search {
+      flex: 1;
+    }
+
+    // ── Actions MenuButton — mirrors .fa-actions-menu-btn in PeriodAndAmount ──
+    .fa-dim-toolbar__menu-btn {
+      flex: 0 0 auto;
+      margin: 0;
+    }
+
+    .fa-dim-toolbar__menu-btn,
+    .fa-dim-toolbar__menu-btn .cds--menu-button__trigger {
+      block-size: 2rem;
+      margin: 0;
+    }
+
+    // ── Match PeriodAndAmount table cell styles ───────────────────────
+    .cds--table-column-menu,
+    td.cds--table-column-menu {
+      vertical-align: middle;
+    }
+
+    td.cds--table-column-menu,
+    .cds--table-column-menu,
+    td {
+      overflow: hidden;
+      white-space: nowrap;
+      text-overflow: ellipsis;
+    }
+  }
+
+  // ── Horizontal-scroll wrapper — activates when many dim columns exceed width ─
+  .fa-dim-table-scroll {
+    overflow-x: auto;
+    width: 100%;
+  }
+
+  // ── NumberInput width in table cells ─────────────────────────────
+  .cds--data-table .cds--number-input-wrapper {
+    max-width: 160px;
+  }
+
+  // ── Carbon Pagination spacing ─────────────────────────────────────
+  .cds--pagination {
+    border-top: 1px solid $border-subtle;
+  }
+
+  // ── Loading state ─────────────────────────────────────────────────
+  .fa-dim-loading {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: $spacing-07 $spacing-05;
+  }
+
+  // ── Empty search state ────────────────────────────────────────────
+  .fa-dim-empty {
+    @include type-style('body-short-01');
+    color: $text-secondary;
+    text-align: center;
+    padding: $spacing-07 $spacing-05;
+  }
+
+  // ── Filter flyout anchor (positions the flyout relative to button) ─
+  .fa-dim-filter-anchor {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    // Must not clip the flyout that overflows upward
+    overflow: visible;
+
+    .modify-btn-wrapper {
+      position: relative;
+
+      &.flyout-open .cds--btn--ghost {
+        background-color: $background-active;
+        color: $link-primary-hover;
+
+        .cds--btn__icon {
+          fill: $link-primary;
+        }
+      }
+    }
+  }
+
+}
+
+// ── Flyout is absolutely positioned inside .fa-dim-filter-anchor ─────────────
+// .fa-dim-filter-anchor is position:relative so this aligns to the button.
+// It scrolls with the page, so it is always adjacent to "Modify selection".
+.fa-dim-filter-flyout {
+  position: absolute;
+  width: min(640px, 90vw);
+  z-index: 9000;
+  background-color: $layer-02;
+  border: 1px solid $border-subtle-01;
+  box-shadow: 0 -4px 12px rgba(0, 0, 0, 0.18), 0 4px 12px rgba(0, 0, 0, 0.12);
+  display: flex;
+  flex-direction: column;
+  // Prevent the flyout itself from clipping its dropdown menus
+  overflow: visible;
+
+  // ── Vertical position ──────────────────────────────────────────────────────
+  // Open upward: bottom edge sits just above the button
+  &--up {
+    bottom: calc(100% + 4px);
+    top: auto;
+  }
+
+  // Open downward: top edge sits just below the button
+  &--down {
+    top: calc(100% + 4px);
+    bottom: auto;
+  }
+
+  // ── Horizontal alignment ───────────────────────────────────────────────────
+  // Right-aligned: flyout right edge meets button right edge (extends leftward).
+  // Default when there is enough space to the left of the button.
+  &--right {
+    right: 0;
+    left: auto;
+  }
+
+  // Left-aligned: flyout left edge meets button left edge (extends rightward).
+  // Used when the button is near the left edge and the flyout would overflow left.
+  &--left {
+    left: 0;
+    right: auto;
+  }
+
+  &__header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: $spacing-04 $spacing-05;
+    border-bottom: 1px solid $border-subtle-01;
+    flex-shrink: 0;
+  }
+
+  &__title {
+    @include type-style('heading-compact-01');
+    color: $text-primary;
+  }
+
+  &__close {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: none;
+    border: none;
+    padding: $spacing-02;
+    cursor: pointer;
+    color: $text-secondary;
+    line-height: 1;
+
+    &:hover {
+      color: $text-primary;
+      background-color: $background-hover;
+    }
+  }
+
+  &__body {
+    display: flex;
+    flex-direction: column;
+    // Allow the open dropdown menus to escape the body container and
+    // render above the footer. Do NOT set overflow-y here — it would
+    // re-clip the menus. A max-height on the flyout itself handles scroll.
+    overflow: visible;
+    max-height: 60vh;
+  }
+
+  &__dim-row {
+    display: flex;
+    align-items: center;
+    gap: $spacing-05;
+    padding: $spacing-05 $spacing-06;
+    border-bottom: 1px solid $border-subtle-01;
+
+    &:last-child {
+      border-bottom: none;
+    }
+
+    &--disabled {
+      .fa-dim-filter-flyout__dim-dropdown {
+        opacity: 0.45;
+        pointer-events: none;
+      }
+    }
+  }
+
+  &__dim-name {
+    @include type-style('body-short-01');
+    color: $text-primary;
+    min-width: 120px;
+    max-width: 160px;
+    flex-shrink: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  &__dim-dropdown {
+    flex: 1;
+    min-width: 0;
+
+    .cds--multi-select__wrapper,
+    .cds--list-box__wrapper {
+      width: 100%;
+    }
+
+    // Allow the list-box root to grow beyond the Carbon fixed height so the
+    // multi-select count badge is not clipped when items are selected.
+    .cds--multi-select,
+    .cds--list-box {
+      block-size: auto;
+      max-block-size: none;
+      height: auto;
+    }
+
+    // The field uses overflow:hidden + display:inline-flex which clips the badge.
+    // Override to visible so the badge renders fully inside the border.
+    .cds--list-box__field {
+      overflow: visible;
+      align-items: center;
+    }
+
+    .cds--list-box__menu {
+      z-index: 9100;
+      max-width: min(500px, 80vw);
+    }
+  }
+
+  &__footer {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    border-top: 1px solid $border-subtle-01;
+    flex-shrink: 0;
+    position: relative;
+    z-index: 1;
+
+    .cds--btn {
+      width: 100%;
+      max-width: 100%;
+      border-radius: 0;
+      padding-inline: $spacing-05;
+      justify-content: flex-start;
+    }
+  }
+
+  // ── Responsive: mobile (≤ 480px) — full-width, anchored to left ──────────
+  @media (max-width: 480px) {
+    width: 100vw;
+    left: 0 !important;
+    right: auto !important;
+  }
+}

@@ -1,0 +1,373 @@
+
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<title>Tech Lead Feedback — IBM Touchless Forecasting FE</title>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, "Segoe UI", system-ui, sans-serif;
+    font-size: 14px; line-height: 1.65;
+    color: #1f2328; background: #fff;
+    padding: 36px 16px 56px;
+  }
+  .page { max-width: 780px; margin: 0 auto; }
+
+  /* Header */
+  .doc-header { margin-bottom: 8px; }
+  .doc-header h1 { font-size: 21px; font-weight: 700; color: #1f2328; margin-bottom: 6px; }
+  .doc-header .meta { font-size: 12px; color: #57606a; margin-bottom: 6px; }
+  .intro-note {
+    border-left: 3px solid #3b82f6; background: #eff6ff;
+    padding: 10px 14px; border-radius: 0 4px 4px 0;
+    font-size: 13px; margin: 18px 0 28px;
+  }
+
+  /* Section */
+  .section { margin-bottom: 40px; }
+  .section-title {
+    display: flex; align-items: center; gap: 10px;
+    font-size: 15px; font-weight: 700;
+    border-bottom: 2px solid #e5e7eb;
+    padding-bottom: 8px; margin-bottom: 16px; color: #1f2328;
+  }
+  .area-label {
+    font-size: 11px; font-weight: 700; text-transform: uppercase;
+    letter-spacing: 0.06em; padding: 2px 10px; border-radius: 12px;
+  }
+  .label-arch     { background: #eff6ff; color: #1e40af; border: 1px solid #bfdbfe; }
+  .label-state    { background: #f5f3ff; color: #5b21b6; border: 1px solid #ddd6fe; }
+  .label-component{ background: #f0fdf4; color: #166534; border: 1px solid #bbf7d0; }
+  .label-chart    { background: #fff7ed; color: #9a3412; border: 1px solid #fed7aa; }
+  .label-ts       { background: #fef3c7; color: #92400e; border: 1px solid #fde68a; }
+  .label-quality  { background: #fdf2f8; color: #831843; border: 1px solid #f9a8d4; }
+
+  /* Feedback card */
+  .fb-card {
+    border: 1px solid #e5e7eb;
+    border-radius: 6px; padding: 14px 16px;
+    margin-bottom: 12px;
+  }
+  .fb-card + .fb-card { }
+
+  /* Positive */
+  .fb-card.positive { border-left: 4px solid #22c55e; background: #f9fefb; }
+  /* Improvement */
+  .fb-card.improve  { border-left: 4px solid #f59e0b; background: #fffdf5; }
+  /* Action */
+  .fb-card.action   { border-left: 4px solid #ef4444; background: #fef9f9; }
+
+  .fb-card-header {
+    display: flex; align-items: center; gap: 8px;
+    font-weight: 700; font-size: 13px; margin-bottom: 6px;
+  }
+  .pill {
+    font-size: 10px; font-weight: 700; text-transform: uppercase;
+    padding: 1px 7px; border-radius: 10px; letter-spacing: 0.05em;
+  }
+  .pill-positive { background: #dcfce7; color: #166534; }
+  .pill-improve  { background: #fef3c7; color: #92400e; }
+  .pill-action   { background: #fee2e2; color: #991b1b; }
+
+  .fb-card p { font-size: 13px; color: #374151; margin-bottom: 6px; }
+  .fb-card p:last-child { margin-bottom: 0; }
+
+  code {
+    font-family: "SF Mono", "Fira Mono", "Consolas", monospace;
+    font-size: 11.5px;
+    background: #eef0f4; border: 1px solid #d8dde6;
+    border-radius: 3px; padding: 1px 5px; color: #5b21b6;
+  }
+
+  /* Summary scorecard */
+  .scorecard { margin-top: 36px; }
+  .scorecard h2 {
+    font-size: 13px; font-weight: 700; text-transform: uppercase;
+    letter-spacing: 0.05em; color: #57606a;
+    border-bottom: 1px solid #e5e7eb;
+    padding-bottom: 6px; margin-bottom: 14px;
+  }
+  table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  th { background: #f7f8fa; font-weight: 600; text-align: left; padding: 7px 10px; border-bottom: 2px solid #e5e7eb; }
+  td { padding: 7px 10px; border-bottom: 1px solid #e5e7eb; vertical-align: top; }
+  tr:last-child td { border-bottom: none; }
+
+  .rating-high   { color: #166534; font-weight: 700; }
+  .rating-medium { color: #92400e; font-weight: 700; }
+  .rating-low    { color: #991b1b; font-weight: 700; }
+
+  footer {
+    margin-top: 48px; padding-top: 16px;
+    border-top: 1px solid #e5e7eb;
+    text-align: center; font-size: 12px; color: #57606a;
+  }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <div class="doc-header">
+    <h1>Tech Lead Feedback</h1>
+    <p class="meta">Project: ft-asset-tff-dpai-fe  ·  Engineer: Saumya  ·  Branch: dev-saumya/TFF-816  ·  Reviewer: Tech Lead</p>
+  </div>
+
+  <div class="intro-note">
+    This feedback is based on a full read of the current branch including
+    <code>ForecastCardView.tsx</code>, <code>ForecastInsights.tsx</code>,
+    <code>ForecastReview.tsx</code>, <code>QuickViewTearsheet.tsx</code>,
+    <code>ForecastDetails.tsx</code>, <code>saga.ts</code>,
+    <code>forecastInsightsSlice.ts</code>, <code>meterChartUtils.ts</code>,
+    <code>forecastService.ts</code>, and <code>globalTypes.tsx</code>.
+    It is structured as praise / improvement / action across six technical areas.
+  </div>
+
+  
+  
+  
+  <div class="section">
+    <div class="section-title">
+      <span class="area-label label-arch">Architecture &amp; Organisation</span>
+    </div>
+
+    <div class="fb-card positive">
+      <div class="fb-card-header"><span class="pill pill-positive">Strength</span> Module boundaries are clean and well-enforced</div>
+      <p>Every feature has its own folder with co-located SCSS, component, and sub-components. The <code>forecast-review/forecast-details/</code> tree (Diagnostic, Explainability, Accuracy, ModelDetails) is a textbook example of decomposing a large panel into focused, single-responsibility units. The shared <code>Utilities/meterChartUtils.ts</code> extraction shows good instinct for reuse — one function now serves three pages.</p>
+    </div>
+
+    <div class="fb-card positive">
+      <div class="fb-card-header"><span class="pill pill-positive">Strength</span> Resilient saga isolation with <code>safe()</code></div>
+      <p>Wrapping every <code>takeEvery</code> watcher in <code>spawn()</code> means a crashing saga cannot kill the root effect and bring down unrelated features. This is a senior-level pattern — it protects the entire runtime data layer and shows awareness of how Redux Saga's error propagation works across the <code>all([])</code> combinator.</p>
+    </div>
+
+    <div class="fb-card improve">
+      <div class="fb-card-header"><span class="pill pill-improve">Improvement</span> <code>_backup/</code> folder should not live in <code>src/</code></div>
+      <p>The <code>src/components/forecast-insights/_backup/</code> folder contains stale copies of <code>ForecastCardView</code> and <code>ForecastInsights</code>. These are tracked by Git and visible to every team member. Backups belong in Git history (branches or tags), not in the source tree. This also risks accidental imports of the stale versions and confuses IDEs with duplicate symbol names.</p>
+      <p><strong>Action:</strong> Delete the <code>_backup/</code> folder and commit the removal. Create a Git tag like <code>backup/pre-tff816-cardview</code> at the old commit if a snapshot is needed.</p>
+    </div>
+
+    <div class="fb-card improve">
+      <div class="fb-card-header"><span class="pill pill-improve">Improvement</span> <code>ForecastCardView.tsx</code> is growing too large (~880 lines)</div>
+      <p>The component currently contains constants, two sub-components (<code>ForecastCard</code> and <code>ForecastTableRow</code>), a skeleton loader, filter logic, pagination logic, bookmark logic, and the root view — all in one file. This makes it increasingly hard to review, test, and reason about in isolation.</p>
+      <p><strong>Suggested split:</strong> Extract <code>ForecastCard.tsx</code>, <code>ForecastTableRow.tsx</code>, <code>CardSkeleton.tsx</code>, and the filter flyout into their own files within a <code>forecast-card-view/</code> sub-folder. The parent <code>ForecastCardView.tsx</code> would then purely own orchestration and data-fetching logic.</p>
+    </div>
+  </div>
+
+  
+  
+  
+  <div class="section">
+    <div class="section-title">
+      <span class="area-label label-state">State Management &amp; Data Flow</span>
+    </div>
+
+    <div class="fb-card positive">
+      <div class="fb-card-header"><span class="pill pill-positive">Strength</span> Draft/committed filter state pattern in <code>ForecastCardView</code></div>
+      <p>Maintaining separate <code>draftMetric</code> / <code>selectedMetric</code> and <code>draftDimensions</code> / <code>selectedDimensions</code> pairs is the correct approach for a flyout filter. Changes are staged in draft state and only committed on "Apply", preventing premature API calls and keeping the user experience coherent. The <code>applyDisabled</code> guard (checking that no previously-selected dimension group has been orphaned) goes one level further — this level of filter correctness is rarely seen without explicit requirements.</p>
+    </div>
+
+    <div class="fb-card positive">
+      <div class="fb-card-header"><span class="pill pill-positive">Strength</span> Chart re-fire guard using a stable key string</div>
+      <p>In <code>ForecastReview.tsx</code>, the <code>chartLoadedForForecast</code> ref stores a composite key of <code>metric-frequency-dimensions</code> and skips the API call if the key hasn't changed. This elegantly prevents double-firing during React's render cycle without resorting to <code>useCallback</code> gymnastics or extra booleans.</p>
+    </div>
+
+    <div class="fb-card improve">
+      <div class="fb-card-header"><span class="pill pill-improve">Improvement</span> Bookmarks are lost on page refresh</div>
+      <p>The <code>bookmarks</code> state in <code>ForecastCardView</code> lives in component state (<code>useState&lt;Set&lt;number&gt;&gt;</code>). Refreshing the page or navigating away resets it silently — the user gets a success toast but their bookmarks disappear. Since the project already uses Redux Persist, this is a natural candidate for a persisted slice action.</p>
+      <p><strong>Suggestion:</strong> Add a <code>bookmarks: number[]</code> field to the <code>forecastInsightsSlice</code> (or a dedicated UI slice) and include it in the persist whitelist. The component then reads from and dispatches to the slice rather than local state.</p>
+    </div>
+
+    <div class="fb-card action">
+      <div class="fb-card-header"><span class="pill pill-action">Action Required</span> Mixed client-side + server-side filtering creates correctness risks</div>
+      <p>In <code>ForecastCardView.tsx</code>, metric filtering is performed <em>both</em> server-side (sent in the API payload) <em>and</em> client-side (lines 514–517 in the <code>useMemo</code>). The comment even acknowledges this: <em>"client-side guard — API also filters server-side"</em>. This duplication means if the API and client disagree on what "matching" means (e.g., by <code>metric_id</code> vs <code>metric_name</code>), cards will silently disappear.</p>
+      <p><strong>Action:</strong> Remove the client-side metric filter from the <code>useMemo</code>. Trust the server. Client-side filtering should be reserved for purely local concerns (status, performance, free-text search) that are not sent to the API. This also makes the fallback mock path simpler to reason about.</p>
+    </div>
+
+    <div class="fb-card improve">
+      <div class="fb-card-header"><span class="pill pill-improve">Improvement</span> <code>getForecastCardViewSaga</code> clears stale data incorrectly</div>
+      <p>At line 1473 in <code>saga.ts</code>, the saga dispatches <code>getForecastCardViewSuccess(null)</code> to clear stale data before the API call lands. But the success reducer sets <code>forecastCardView = null</code> and also sets <code>forecastCardViewLoading = false</code> — meaning between the clear and the real response, <code>loading</code> is <code>false</code> and <code>data</code> is <code>null</code> simultaneously. The component uses this combination to decide whether to show dummy cards, which can trigger a brief unwanted flash of fallback data.</p>
+      <p><strong>Suggestion:</strong> Dispatch <code>getForecastCardView()</code> (which sets <code>loading = true</code>) before the API call, not <code>getForecastCardViewSuccess(null)</code>.</p>
+    </div>
+  </div>
+
+  
+  
+  
+  <div class="section">
+    <div class="section-title">
+      <span class="area-label label-component">Component Design &amp; UX</span>
+    </div>
+
+    <div class="fb-card positive">
+      <div class="fb-card-header"><span class="pill pill-positive">Strength</span> Scroll-spy + accordion orchestration in <code>ForecastDetails</code></div>
+      <p>The <code>requestAnimationFrame</code> trick to delay scrollIntoView until after the accordion expands is exactly the right solution to this class of layout-timing bug. It shows familiarity with how the browser paint pipeline works. The passive scroll listener pattern (<code>{ passive: true }</code>) is also correct — this is a detail many developers miss.</p>
+    </div>
+
+    <div class="fb-card positive">
+      <div class="fb-card-header"><span class="pill pill-positive">Strength</span> <code>QuickViewTearsheet</code> data lifecycle is well-managed</div>
+      <p>Fetching on open (keyed by <code>item.forecast_id</code> to avoid re-fetching the same item), showing a skeleton during load, falling back to an empty state message, and clearing stale data on close — this is a complete, production-quality data lifecycle with no edge cases left open.</p>
+    </div>
+
+    <div class="fb-card improve">
+      <div class="fb-card-header"><span class="pill pill-improve">Improvement</span> Typo in state setter: <code>setSelctedMetric</code></div>
+      <p>In <code>ForecastReview.tsx</code> (line 211), the state setter is named <code>setSelctedMetric</code> (missing the 'e' in Selected). While this works, it appears in multiple call sites throughout the 1,681-line file and will confuse anyone reading or searching the code. This is a good candidate for a quick rename refactor.</p>
+    </div>
+
+    <div class="fb-card improve">
+      <div class="fb-card-header"><span class="pill pill-improve">Improvement</span> <code>Diagnostic.tsx</code> sub-components are props-optional with hardcoded defaults</div>
+      <p><code>Diagnostic</code>, <code>Accuracy</code>, and <code>ModelDetails</code> accept data via optional props but fall back to hardcoded mock data when props are absent. This is a reasonable scaffolding approach but should be converted to required props + a loading/empty state once backend endpoints are available — otherwise the mock data will silently persist in production if the API wiring is forgotten.</p>
+      <p><strong>Suggestion:</strong> Add a TODO comment or GitHub issue tracking the API wiring task. Consider adding a <code>data-testid="mock-data-warning"</code> dev-mode indicator so it's obvious in the running app when mock data is showing.</p>
+    </div>
+
+    <div class="fb-card action">
+      <div class="fb-card-header"><span class="pill pill-action">Action Required</span> <code>PageHeaderContent title="undefined"</code> in ForecastInsights</div>
+      <p>In <code>ForecastInsights.tsx</code> (line 87), <code>PageHeaderContent</code> has <code>title="undefined"</code> as a literal string. This will render the text "undefined" in the page header visually or in accessibility trees. It appears the title prop is being used as a required field with a placeholder that was never replaced.</p>
+      <p><strong>Action:</strong> Either remove the prop (if the title is rendered inside <code>PageHeaderContent</code> children), pass an empty string, or pass the correct title such as <em>"Forecast Insights"</em>.</p>
+    </div>
+  </div>
+
+  
+  
+  
+  <div class="section">
+    <div class="section-title">
+      <span class="area-label label-chart">Chart Layer</span>
+    </div>
+
+    <div class="fb-card positive">
+      <div class="fb-card-header"><span class="pill pill-positive">Strength</span> UTC date parsing is correctly applied and documented</div>
+      <p>The <code>parseUTC()</code> helper (<code>new Date(\`\${dateStr}T00:00:00Z\`)</code>) is applied consistently in both <code>ForecastReview</code> and <code>QuickViewTearsheet</code>. The inline comments explicitly distinguish between the two contexts where local-time vs UTC getters are correct (x-axis tick formatter vs tooltip formatter). This level of precision prevents a class of bugs that are extremely hard to reproduce and debug in CI.</p>
+    </div>
+
+    <div class="fb-card positive">
+      <div class="fb-card-header"><span class="pill pill-positive">Strength</span> Fiscal quarter label injection via SVG DOM manipulation</div>
+      <p>The fiscal quarter tick injection in <code>ForecastReview.tsx</code> (lines 334–392) is technically sophisticated: it attaches to Carbon Chart's internal <code>render-finished</code> event, undoes previous injections cleanly before re-processing, and uses namespace-aware <code>document.createElementNS</code> for correct SVG element creation. The use of a <code>ref</code> (<code>metricFiscalQuarterMapRef</code>) to avoid a stale closure inside the event handler is also exactly right.</p>
+    </div>
+
+    <div class="fb-card improve">
+      <div class="fb-card-header"><span class="pill pill-improve">Improvement</span> DOM event simulation to trigger zoom is fragile</div>
+      <p>In <code>ForecastReview.tsx</code> (lines 571–614), the chart applies an initial zoom by querying <code>.zoom-bar-brush</code> from the DOM and dispatching synthetic <code>mousedown</code>/<code>mouseup</code> events with a hardcoded <code>100ms</code> / <code>50ms</code> delay. This is a workaround for a Carbon Charts limitation but is inherently brittle — it depends on an internal CSS class name, a DOM structure that Carbon can change, and timing assumptions that may fail under slower hardware or CI environments.</p>
+      <p><strong>Suggestion:</strong> Check if Carbon Charts exposes a programmatic <code>zoomTo(startDate, endDate)</code> API or a model API to set the initial zoom domain without DOM simulation. If not, add a comment linking to the Carbon Charts issue/discussion so a future developer understands why this exists and when it can be removed.</p>
+    </div>
+
+    <div class="fb-card improve">
+      <div class="fb-card-header"><span class="pill pill-improve">Improvement</span> <code>shouldScaleToMillions</code> is duplicated across two files</div>
+      <p>The function appears identically in both <code>ForecastReview.tsx</code> and <code>QuickViewTearsheet.tsx</code>. The <code>buildMeterChartConfig</code> was successfully extracted to <code>meterChartUtils.ts</code> — the same treatment should be applied here. Move <code>shouldScaleToMillions</code>, <code>parseUTC</code>, and <code>buildChartData</code> / <code>prepareMetricLineChartDataset</code> (which differ slightly but share logic) into a shared <code>Utilities/chartDataUtils.ts</code>.</p>
+    </div>
+
+    <div class="fb-card action">
+      <div class="fb-card-header"><span class="pill pill-action">Action Required</span> D3/SVG DOM patching for x-axis title spacing should be CSS, not JS</div>
+      <p>The <code>applyTitleSpacing</code> effect in <code>ForecastReview.tsx</code> (lines 797–833) reads the D3-set <code>transform</code> attribute from the x-axis title element and manually increments its Y offset by <code>10px</code> via <code>setAttribute</code>. This fires on every <code>render-finished</code> event and will accumulate the offset on repeated re-renders. It should also be replaced with a SCSS override targeting <code>g.axis.bottom text.axis-title</code> using a transform offset, which is stable across renders.</p>
+    </div>
+  </div>
+
+  
+  
+  
+  <div class="section">
+    <div class="section-title">
+      <span class="area-label label-ts">TypeScript Quality</span>
+    </div>
+
+    <div class="fb-card positive">
+      <div class="fb-card-header"><span class="pill pill-positive">Strength</span> New domain types are well-structured and centrally located</div>
+      <p>The additions to <code>globalTypes.tsx</code> — <code>PerfStatusSummaryItem</code>, <code>PerfStatusSummaryType</code>, <code>ReviewStatusSummaryItem</code>, <code>ReviewStatusSummaryType</code>, <code>CurrentPeriodType</code> — are properly aligned to API contracts, not inferred after the fact. Using <code>PayloadAction&lt;T&gt;</code> with concrete types on Redux reducers means type errors surface at compile time rather than as runtime <code>undefined</code> reads.</p>
+    </div>
+
+    <div class="fb-card improve">
+      <div class="fb-card-header"><span class="pill pill-improve">Improvement</span> Residual <code>any</code> annotations in critical paths</div>
+      <p>Despite the strong type additions, several important areas still use <code>any</code>: <code>chartRef = useRef&lt;any&gt;</code>, <code>selectedForecast</code> is cast to <code>any</code> (line 665), <code>getForecastCardViewSaga</code> action parameter is typed <code>ReturnType&lt;any&gt;</code>, and <code>ForecastCard</code>'s <code>item</code> prop accepts <code>Reliability</code> but many fields are accessed with <code>item.metric ?? item.label ?? "—"</code> fallback chains, suggesting the <code>Reliability</code> interface no longer fully describes the API shape.</p>
+      <p><strong>Action:</strong> Update the <code>Reliability</code> interface in <code>globalTypes.tsx</code> to include the API tile fields (<code>metric_id</code>, <code>metric</code>, <code>overall_health_score</code>, <code>review_status_badge</code>, <code>review_context</code>, etc.), then remove the dual-path field accesses and <code>any</code> casts in the card component.</p>
+    </div>
+
+    <div class="fb-card improve">
+      <div class="fb-card-header"><span class="pill pill-improve">Improvement</span> <code>AdjustmentRowNavState</code> interface has a syntax issue</div>
+      <p>In <code>ForecastReview.tsx</code> (lines 60–69), the <code>AdjustmentRowNavState</code> interface has a closing brace missing its semicolon and an orphaned line break before <code>fromAdjustmentNameClick</code>. While TypeScript accepts this, it is inconsistent with the rest of the file's formatting and will cause style linter warnings. A quick format with Prettier would catch this automatically.</p>
+    </div>
+  </div>
+
+  
+  
+  
+  <div class="section">
+    <div class="section-title">
+      <span class="area-label label-quality">Testing &amp; Code Quality</span>
+    </div>
+
+    <div class="fb-card positive">
+      <div class="fb-card-header"><span class="pill pill-positive">Strength</span> Mock data is realistic, structured, and annotated</div>
+      <p><code>forecastHomeTiles.ts</code> is an exemplary mock data file: dimension IDs and metric IDs are sourced from the real API filter response and documented at the top of the file. The shared <code>MOCK_PERFORMANCE_BY_PERIOD</code> block is DRY — it's defined once and spread into every tile. This means the mock data will remain consistent when new tiles are added.</p>
+    </div>
+
+    <div class="fb-card positive">
+      <div class="fb-card-header"><span class="pill pill-positive">Strength</span> Inline code comments improve reviewer and maintainer efficiency</div>
+      <p>Non-obvious design decisions are consistently explained: the <code>hasInitialized</code> ref, the <code>seededFromNavRef</code> guard, the <code>chartLoadedForForecast</code> stable key, the UTC vs local-time distinction in the tick formatter. This significantly reduces the onboarding cost for anyone joining the team and is a behaviour the rest of the team should adopt.</p>
+    </div>
+
+    <div class="fb-card action">
+      <div class="fb-card-header"><span class="pill pill-action">Action Required</span> No unit or integration tests exist for any of this code</div>
+      <p>The project has no test files for any of the components or sagas reviewed. Given the complexity of the filter pipeline (<code>ForecastCardView</code> has 6 interacting filter states), the saga mock-fallback logic (client-side metric/dimension filtering), the chart data preparation (<code>prepareMetricLineChartDataset</code>, <code>shouldScaleToMillions</code>), and the UTC date handling — all of these are exactly the kind of logic that breaks silently when requirements change.</p>
+      <p><strong>Minimum recommended coverage:</strong></p>
+      <p>1. Unit tests for <code>buildMeterChartConfig</code>, <code>shouldScaleToMillions</code>, <code>parseUTC</code>, and <code>resolveDimLabel</code> (pure functions, trivial to test).</p>
+      <p>2. Redux saga tests for <code>getForecastCardViewSaga</code> — specifically the mock fallback path with filter application.</p>
+      <p>3. A render smoke test for <code>ForecastCardView</code> to confirm it renders without crashing in both grid and list modes.</p>
+    </div>
+
+    <div class="fb-card improve">
+      <div class="fb-card-header"><span class="pill pill-improve">Improvement</span> <code>eslint-disable</code> comments suppress legitimate hook dependency warnings</div>
+      <p>There are two <code>// eslint-disable-next-line react-hooks/exhaustive-deps</code> comments in <code>ForecastReview.tsx</code> (lines 687 and 728). These are suppressing warnings on <code>useEffect</code> blocks that depend on <code>getAllFiltersData</code> and <code>dimension_hierarchy</code> but intentionally fire only on <code>location.key</code> changes. While the intent is correct, the suppressions hide the fact that the functions used inside the effects are not stable references — they should either be wrapped in <code>useCallback</code> or the logic should be moved into the saga layer so the component only dispatches an action.</p>
+    </div>
+  </div>
+
+  
+  
+  
+  <div class="scorecard">
+    <h2>Overall Assessment</h2>
+    <table>
+      <tr>
+        <th>Area</th>
+        <th>Rating</th>
+        <th>Summary</th>
+      </tr>
+      <tr>
+        <td>Architecture &amp; Organisation</td>
+        <td><span class="rating-high">Strong</span></td>
+        <td>Clean module boundaries, resilient saga pattern. Remove _backup/ folder.</td>
+      </tr>
+      <tr>
+        <td>State Management &amp; Data Flow</td>
+        <td><span class="rating-medium">Good</span></td>
+        <td>Excellent draft/committed filter pattern. Fix mixed client+server filter and stale data clear.</td>
+      </tr>
+      <tr>
+        <td>Component Design &amp; UX</td>
+        <td><span class="rating-medium">Good</span></td>
+        <td>Production-quality tearsheet lifecycle and scroll-spy. Fix <code>title="undefined"</code> bug.</td>
+      </tr>
+      <tr>
+        <td>Chart Layer</td>
+        <td><span class="rating-medium">Good</span></td>
+        <td>UTC handling and fiscal label injection are excellent. Zoom DOM simulation needs improvement.</td>
+      </tr>
+      <tr>
+        <td>TypeScript Quality</td>
+        <td><span class="rating-medium">Good</span></td>
+        <td>New types are strong. Residual <code>any</code> casts in key paths need addressing.</td>
+      </tr>
+      <tr>
+        <td>Testing &amp; Code Quality</td>
+        <td><span class="rating-low">Needs Work</span></td>
+        <td>Mock data quality is high. No unit/integration tests exist — this is the main gap to close.</td>
+      </tr>
+    </table>
+
+    <br />
+    <p style="font-size:13px;color:#57606a">
+      <strong>Overall:</strong> The quality of the implementation is noticeably above the baseline for this codebase — the filter architecture, data lifecycle management, and chart customisation work all demonstrate senior-level thinking. The two priority items to address before the next sprint review are: <strong>(1)</strong> the <code>title="undefined"</code> bug in production JSX, and <strong>(2)</strong> beginning a test suite for the pure utility functions and saga mock-fallback path.
+    </p>
+  </div>
+
+  <footer>Made with IBM Bob</footer>
+</div>
+</body>
+</html>

@@ -1,0 +1,125 @@
+@use '@carbon/react/scss/spacing' as *;
+@use '@carbon/react/scss/type' as *;
+@use '@carbon/react/scss/theme' as *;
+
+.forecast-adjustment {
+
+  // ── Review & apply root ───────────────────────────────────────────
+  .ra-root {
+    display: flex;
+    flex-direction: column;
+    gap: $spacing-06;
+  }
+
+  // ── Heading row: title + help icon ────────────────────────────────
+  .ra-heading-row {
+    display: flex;
+    align-items: center;
+    gap: $spacing-03;
+  }
+
+  .ra-heading {
+    @include type-style('heading-compact-02');
+    color: $text-primary;
+    margin: 0;
+  }
+
+  .ra-help-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: none;
+    border: none;
+    padding: 0;
+    cursor: pointer;
+    color: $text-secondary;
+    line-height: 1;
+
+    &:hover {
+      color: $text-primary;
+    }
+  }
+
+  // ── Single 6-column summary row ──────────────────────────────────
+  .ra-summary-grid {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    gap: $spacing-06;
+    padding-bottom: $spacing-06;
+    border-bottom: 1px solid $border-subtle;
+
+    @media (max-width: 1199px) {
+      grid-template-columns: repeat(3, 1fr);
+    }
+
+    @media (max-width: 767px) {
+      grid-template-columns: repeat(2, 1fr);
+    }
+
+    @media (max-width: 479px) {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  // ── Shared summary cell ───────────────────────────────────────────
+  .ra-summary-cell {
+    display: flex;
+    flex-direction: column;
+    gap: $spacing-02;
+  }
+
+  .ra-summary-label {
+    @include type-style('label-01');
+    color: $text-secondary;
+    margin: 0;
+  }
+
+  .ra-summary-value {
+    @include type-style('body-short-02');
+    color: $text-primary;
+    margin: 0;
+  }
+
+  // ── Dimension grain tag chips ─────────────────────────────────────
+  .ra-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: $spacing-02;
+    align-items: center;
+
+    // Override Carbon Tag top/bottom margin
+    .cds--tag {
+      margin: 0;
+    }
+  }
+
+  // ── Adjustment Name block ─────────────────────────────────────────
+  .ra-name-block {
+    .ra-name-input {
+      max-width: 28rem;
+    }
+  }
+
+  // ── Reason for adjustment block ───────────────────────────────────
+  .ra-reason-block {
+    display: flex;
+    flex-direction: column;
+    gap: $spacing-03;
+  }
+
+  .ra-reason-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .ra-char-counter {
+    @include type-style('label-01');
+    color: $text-secondary;
+  }
+
+  // TextArea: full width
+  .ra-textarea {
+    width: 100%;
+  }
+}

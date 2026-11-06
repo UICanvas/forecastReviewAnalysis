@@ -1,0 +1,71 @@
+@use '../../../styles/tokens' as *;
+
+.confidence-interval-component {
+    .tab-content-grid {
+        gap: 1rem;
+
+        .chart-container {
+            height: 550px;
+            padding: 0;
+        }
+
+        .legend {
+            display: flex;
+            align-items: center;
+            margin-top: 6px;
+        }
+    }
+
+    // Hide lower bound lines to prevent shadow effect
+    // Target CI Lower bound paths in the SVG
+    :global {
+
+        // Hide CI Lower bound lines to prevent shadow effect
+        .cds--cc--combo {
+
+            .cds--cc--line[data-name*="CI Lower"],
+            .cds--cc--area[data-name*="CI Lower"] {
+
+                path,
+                line {
+                    stroke: none !important;
+                    stroke-width: 0 !important;
+                    opacity: 0 !important;
+                    display: none !important;
+                    visibility: hidden !important;
+                }
+            }
+
+            // Make Actuals line dotted (orange)
+            .cds--cc--line[data-name="Actuals"] path,
+            path[data-name="Actuals"],
+            g[data-name="Actuals"] path {
+                stroke-dasharray: 4 4 !important;
+            }
+        }
+
+        // Alternative: Hide by class if Carbon Charts adds specific classes
+        .cds--cc--area {
+            &[data-name*="CI Lower"] {
+                path.line {
+                    stroke: none !important;
+                    stroke-width: 0 !important;
+                    opacity: 0 !important;
+                }
+            }
+        }
+
+        // Hide legend items for CI Lower bounds (optional)
+        .cds--cc--legend-item {
+            &[data-name*="CI Lower"] {
+                // Keep visible but could hide if needed
+                // display: none;
+            }
+        }
+    }
+
+    //Disable the threshold tooltip
+    .cds--cc--threshold rect.threshold-hoverable-area {
+        pointer-events: none;
+    }
+}

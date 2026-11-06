@@ -1,0 +1,22 @@
+@use '@carbon/react/scss/spacing' as *;
+@use '@carbon/react/scss/type' as *;
+@use '@carbon/react/scss/theme' as *;
+
+.custom-nested-filterable-container {
+    display: flex;
+    flex-wrap: wrap;
+    gap: $spacing-05;
+    align-items: flex-end;
+
+    .nested-filterable-wrapper {
+        width: 220px;
+        flex-shrink: 0;
+    }
+
+    .inner-div {
+        &.button-div {
+            display: flex;
+            align-items: flex-end;
+        }
+    }
+}

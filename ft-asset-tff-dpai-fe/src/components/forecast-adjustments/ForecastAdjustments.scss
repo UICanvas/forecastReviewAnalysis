@@ -1,0 +1,114 @@
+@use '@carbon/react/scss/spacing' as *;
+@use '@carbon/react/scss/type' as *;
+@use '@carbon/react/scss/theme' as *;
+
+.f-adjustments-component {
+  padding-bottom: 1rem;
+
+  .c4p--page-header__content__title {
+    @include type-style('heading-04');
+    color: $text-primary;
+  }
+
+  // Make PageHeaderContent children fill the available width
+  .cds--page-header__content-text {
+    >* {
+      width: 100%;
+    }
+
+    .cds--grid {
+      width: 100%;
+    }
+  }
+
+  .breadcrumb-overflow-trigger {
+    font-size: 14px;
+    color: $link-primary;
+    letter-spacing: 0.1em;
+  }
+
+  .page-header-content-grid {
+    margin: 0.5rem 0 1rem;
+    row-gap: 1rem;
+    margin-bottom: $spacing-07;
+
+    .cds--css-grid-column {
+      margin: 0;
+    }
+  }
+
+  .starter-text {
+    .page-title {
+      @include type-style('heading-04');
+    }
+
+    .desc {
+      @include type-style('body-02');
+      color: $text-primary;
+      margin-top: 0.5rem;
+    }
+  }
+
+  .c4p--page-header__content__title-wrapper {
+    margin: 0;
+  }
+
+  // ── Filter flyout panel (positioned by .adj-filter-anchor in AdjustmentsTable) ──
+  .adj-filter-flyout {
+    position: absolute;
+    top: 100%;
+    right: 0;
+    z-index: 9100;
+    width: 32rem;
+    background-color: $layer-02;
+    border: 1px solid $border-subtle;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.20);
+    display: flex;
+    flex-direction: column;
+
+    &__header {
+      padding: $spacing-05;
+      border-bottom: 1px solid $border-subtle;
+      flex-shrink: 0;
+
+      .adj-filter-flyout__title {
+        @include type-style('heading-02');
+        color: $text-primary;
+        margin: 0;
+      }
+    }
+
+    &__body {
+      padding: $spacing-05;
+    }
+
+    &__footer {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      border-top: 1px solid $border-subtle;
+      flex-shrink: 0;
+
+      .cds--btn {
+        width: 100%;
+        max-width: 100%;
+        border-radius: 0;
+        padding-inline: $spacing-05;
+        text-align: center;
+      }
+    }
+  }
+
+  // Tablet — fix to viewport so it doesn't overflow the page edge
+  @media (max-width: 768px) {
+    .adj-filter-flyout {
+      position: fixed;
+      width: 100%;
+
+      &__body {
+        overflow-y: auto;
+        flex: 1 1 auto;
+      }
+    }
+  }
+
+}

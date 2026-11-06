@@ -1,0 +1,12 @@
+# PLACEHOLDER — PROD overrides (fill in when PROD is stood up).
+environment: prod
+replicaCount: 3
+image:
+  repository: us.icr.io/askfin-tff-prod/ft-asset-tff-dpai-fe/frontend
+  tag: v1.0.0
+ingress:
+  className: private-iks-k8s-nginx
+  host: tff.iks-askfin-tff-prod-REPLACE-0000.us-south.containers.appdomain.cloud
+  tls:
+    enabled: true
+    secretName: iks-askfin-tff-prod-REPLACE-0000

@@ -1,0 +1,13 @@
+# Test environment overrides for the frontend.
+environment: test
+replicaCount: 2
+image:
+  repository: us.icr.io/ibm-askfin-tff-test/ft-asset-tff-dpai-fe/frontend
+  pullPolicy: IfNotPresent
+  tag: v1.0.0
+ingress:
+  className: private-iks-k8s-nginx
+  host: tff-test.iks-askfin-tff-test-7f4d45b24690a2b8132099c3d4174cc9-0000.us-south.containers.appdomain.cloud
+  tls:
+    enabled: true
+    secretName: iks-askfin-tff-test-7f4d45b24690a2b8132099c3d4174cc9-0000

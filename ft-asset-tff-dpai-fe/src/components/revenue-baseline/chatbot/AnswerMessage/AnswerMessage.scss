@@ -1,0 +1,43 @@
+@use '@carbon/react/scss/spacing' as *;
+@use '@carbon/react/scss/theme' as *;
+@use '@carbon/react/scss/type' as *;
+
+.answer-message {
+  @include type-style('body-long-01');
+  color: $text-primary;
+  padding: $spacing-04;
+  line-height: 1.6;
+
+  h1, h2, h3 {
+    margin-top: $spacing-05;
+    margin-bottom: $spacing-03;
+    color: $text-primary;
+  }
+
+  h1 {
+    @include type-style('heading-04');
+  }
+
+  h2 {
+    @include type-style('heading-03');
+  }
+
+  h3 {
+    @include type-style('heading-02');
+  }
+
+  strong {
+    font-weight: 600;
+    color: $text-primary;
+  }
+
+  em {
+    font-style: italic;
+  }
+
+  p {
+    margin-bottom: $spacing-03;
+  }
+}
+
+// Made with Bob

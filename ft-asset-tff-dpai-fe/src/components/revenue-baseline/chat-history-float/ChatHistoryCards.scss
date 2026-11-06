@@ -1,0 +1,85 @@
+.chat-history-cards-component {
+    padding: 16px;
+    height: 100%;
+    overflow-y: auto;
+
+    .section-title {
+        font-size: 14px;
+        font-weight: 600;
+        color: #525252;
+        margin: 16px 0 8px 0;
+        padding: 0 8px;
+        
+        &:first-child {
+            margin-top: 0;
+        }
+    }
+
+    .pinned-section,
+    .history-section {
+        margin-bottom: 16px;
+    }
+
+    .card {
+        background: #ffffff;
+        border: 1px solid #e0e0e0;
+        border-radius: 4px;
+        padding: 12px;
+        margin-bottom: 8px;
+        cursor: pointer;
+        transition: all 0.2s ease;
+
+        &:hover {
+            background: #f4f4f4;
+            border-color: #c6c6c6;
+        }
+
+        &.active {
+            background: #e0e0e0;
+            border-color: #0f62fe;
+            border-left: 3px solid #0f62fe;
+        }
+
+        .title {
+            font-size: 14px;
+            font-weight: 400;
+            color: #161616;
+            margin-bottom: 8px;
+            line-height: 1.4;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+        }
+
+        .desc {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            font-size: 12px;
+            color: #525252;
+
+            .timestamp,
+            .messages {
+                display: flex;
+                align-items: center;
+                gap: 4px;
+
+                svg {
+                    width: 14px;
+                    height: 14px;
+                }
+            }
+        }
+    }
+
+    .empty-state {
+        text-align: center;
+        padding: 32px 16px;
+        color: #525252;
+        font-size: 14px;
+    }
+}
+
+// Made with Bob

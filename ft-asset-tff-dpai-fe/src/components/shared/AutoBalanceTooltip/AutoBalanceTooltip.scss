@@ -1,0 +1,22 @@
+.auto-balance-tooltip {
+  display: inline-flex;
+  align-items: center;
+
+  // Keep the icon vertically centred with adjacent text/labels
+  vertical-align: middle;
+
+  button.cds--tooltip__trigger {
+    display: inline-flex;
+    align-items: center;
+    color: var(--cds-icon-secondary, #525252);
+    background: none;
+    border: none;
+    padding: 0;
+    cursor: pointer;
+
+    &:hover,
+    &:focus {
+      color: var(--cds-icon-primary, #161616);
+    }
+  }
+}

@@ -1,0 +1,627 @@
+@use '@carbon/react/scss/spacing' as *;
+@use '@carbon/react/scss/type' as *;
+@use '@carbon/react/scss/theme' as *;
+
+.f-insights-component {
+  display: flex;
+
+  .cards-outer-label {
+    @include type-style('label-02');
+    margin-bottom: 1rem;
+    display: flex;
+    gap: 5px;
+    align-items: center;
+    color: $text-primary;
+
+    svg {
+      width: 14px;
+      height: 14px;
+      position: relative;
+      top: 2px;
+    }
+  }
+
+  .card-inner-label {
+    font-size: 14px;
+    font-weight: 600;
+  }
+
+  // Make PageHeaderContentText children lay out in a row
+  .cds--page-header__content-text {
+    >* {
+      width: 100%;
+    }
+
+    .cds--grid {
+      width: 100%;
+    }
+  }
+
+  .forecast-container {
+    flex: 2 0 10rem;
+    overflow-x: auto;
+
+    &.full-width {
+      flex: unset;
+      width: 100%;
+    }
+
+    .status-overview-div {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-start;
+      gap: 1rem;
+      margin: 1rem 0;
+
+      .starter-text {
+        flex: 1 1 40%;
+        min-width: 0;
+        padding-right: 2rem;
+
+        p {
+          font-size: 14px;
+          @include type-style('heading-01');
+
+          &.username {
+            @include type-style('heading-04');
+            position: relative;
+            left: -2px;
+          }
+
+          &.desc {
+            @include type-style('body-02');
+            color: $text-secondary;
+          }
+        }
+      }
+
+      .tiles-col {
+        flex: 2 1 600px;
+        min-width: 0;
+      }
+
+      // When chat panel is open on small/laptop screens, text takes full width and cards drop to next row
+      @media (max-width: 1400px) {
+        .main-content-wrapper:has(.chat-bot-container--visible) & {
+          .starter-text {
+            flex: 1 1 100%;
+          }
+
+          .tiles-col {
+            flex: 1 1 100%;
+          }
+        }
+      }
+
+      .tile-over-div {
+        display: flex;
+        flex-wrap: nowrap;
+        gap: $spacing-01;
+        justify-content: flex-end;
+
+        // when chat panel is open, align left to avoid empty space on the left
+        .main-content-wrapper:has(.chat-bot-container--visible) & {
+          justify-content: flex-start;
+        }
+
+
+        @media (max-width: 672px) {
+          flex-wrap: wrap;
+
+          .card {
+            flex: 1 1 100% !important;
+            width: 100% !important;
+            max-width: 100% !important;
+          }
+        }
+
+        .card {
+          background-color: var(--cds-layer-02);
+          border: 1px solid $border-subtle;
+          flex: 1 1 0;
+          min-width: 0;
+          max-width: 500px;
+
+          .card-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: $spacing-03;
+            gap: $spacing-02;
+
+            .card-inner-label {
+              @include type-style('heading-01');
+              color: $text-secondary;
+            }
+
+            .live {
+              @include type-style('label-01');
+              color: var(--cds-text-helper);
+              display: flex;
+              gap: $spacing-02;
+              align-items: center;
+              text-transform: uppercase;
+              font-weight: 600;
+
+              .circle {
+                width: 8px;
+                height: 8px;
+                background-color: $support-success;
+                border-radius: 50%;
+                flex-shrink: 0;
+              }
+            }
+          }
+
+          .count-div {
+            display: flex;
+            align-items: baseline;
+            gap: $spacing-02;
+            margin-bottom: $spacing-03;
+            flex-wrap: wrap;
+
+            .count {
+              @include type-style('heading-05');
+            }
+
+            .count-text {
+              @include type-style('body-short-01');
+              color: $text-secondary;
+            }
+          }
+
+          &.progress-bar-card {
+            hr {
+              border: 0.5px solid $border-subtle-02;
+              margin: 0;
+            }
+
+            .card-inner-label {
+              @include type-style('heading-compact-01');
+            }
+          }
+
+          .progress-bar-div {
+            margin-bottom: $spacing-03;
+
+            .meter-title {
+              display: none !important;
+            }
+
+          }
+
+          .progress-value {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: $spacing-03 0;
+            font-size: 12px;
+            flex-wrap: wrap;
+
+            .text-div {
+              display: flex;
+              gap: $spacing-03;
+              align-items: center;
+              flex: 1;
+
+              .color-swatch {
+                width: 12px;
+                height: 12px;
+                border-radius: 2px;
+                flex-shrink: 0;
+              }
+
+              .label {
+                @include type-style('label-01');
+                color: $text-helper;
+              }
+            }
+
+            .value-div {
+              display: flex;
+              align-items: center;
+              flex-shrink: 0;
+
+              .actual-value {
+                @include type-style('heading-compact-01');
+                color: $text-helper;
+                min-width: 60px;
+                text-align: right;
+              }
+
+              .per-value {
+                @include type-style('label-01');
+                color: $text-helper;
+                min-width: 70px;
+                text-align: right;
+              }
+            }
+          }
+        }
+
+        .business-opportunities-card {
+
+          .business-opp-body {
+            flex: 1;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: $spacing-05;
+            padding-top: $spacing-07;
+
+            .business-opp-icon {
+              color: $text-secondary;
+
+              svg {
+                width: 64px;
+                height: 64px;
+              }
+            }
+
+            .coming-soon {
+              @include type-style('body-short-01');
+              color: $text-secondary;
+            }
+          }
+        }
+      }
+
+      .c4p--empty-state__header {
+        @include type-style('body-compact-02');
+      }
+
+      .c4p--empty-state__subtitle {
+        @include type-style('label-01');
+      }
+    }
+
+    .tabs-outer-div {
+      padding: $spacing-05 0;
+
+      .forecast-to-review {
+        .forecast-to-review-row {
+          display: flex;
+          flex-wrap: wrap;
+          align-items: flex-start;
+          gap: $spacing-05;
+          justify-content: center;
+
+          @media (min-width: 1056px) {
+            gap: $spacing-09;
+            margin-left: $spacing-08;
+          }
+        }
+
+        .chart-column {
+          display: flex;
+          justify-content: center;
+          flex: 0 0 clamp(200px, 18vw, 400px);
+          min-width: 0;
+          margin-top: $spacing-05;
+        }
+
+        .cards-column {
+          flex: 1 1 360px;
+          min-width: 0;
+        }
+
+        .chart-div {
+          height: clamp(220px, 20vw, 440px);
+          width: clamp(200px, 18vw, 400px);
+          min-width: 200px;
+          max-width: 400px;
+          position: relative;
+          left: -10px;
+          margin-bottom: $spacing-05;
+
+          .cds--cc--chart-wrapper text {
+            fill: $text-helper
+          }
+
+          .donut-figure {
+            display: none;
+          }
+
+          .donut-center-text {
+
+            @include type-style('body-compact-01');
+            color: $text-secondary;
+
+            position: absolute;
+            top: 46%;
+            left: 52%;
+
+            transform: translate(-50%, -50%);
+
+            display: flex;
+            flex-direction: column;
+
+            align-items: center;
+            justify-content: center;
+
+            pointer-events: none;
+
+            text-align: center;
+          }
+        }
+      }
+
+      .action-to-perform {
+        padding: $spacing-05 0;
+      }
+
+    }
+
+
+
+    .summary-cards {
+      width: 100%;
+      margin-top: -$spacing-07;
+
+      &>div {
+        margin-top: $spacing-07;
+      }
+
+      .main-label {
+        font-size: 14px;
+        font-weight: 600;
+      }
+
+      .card-outer-div {
+        display: grid;
+        width: 100%;
+        // default: each card grows up to 400px, auto-fit packs columns — no gaps, no overflow on big screens
+        grid-template-columns: repeat(auto-fit, minmax(200px, 400px));
+
+        // on normal laptop/tablet screens let cards stretch to fill the row equally
+        @media (max-width: 1280px) {
+          grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+        }
+
+        @media (max-width: 671px) {
+          grid-template-columns: 1fr;
+        }
+
+        .card {
+          background-color: $layer;
+          display: flex;
+          flex-flow: column;
+          justify-content: space-between;
+          text-decoration: none;
+          min-height: 200px;
+          min-width: 0;
+          max-width: 400px;
+          padding: $spacing-05;
+          border: 1px solid $border-subtle;
+
+          border-right: none !important;
+
+          // Add right border back to only the last card
+          &:last-child {
+            border-right: 1px solid $border-subtle !important;
+          }
+
+          &:hover {
+            border: 1px solid $border-subtle-01;
+            background: $layer-hover-01;
+          }
+
+          // Override ClickableTile default padding
+          &.cds--tile {
+            padding: $spacing-05;
+          }
+
+          .cds--tile--icon {
+            color: $link-primary;
+            fill: $link-primary;
+          }
+
+          .card-header {
+            margin-bottom: 4px;
+
+            .label-text {
+              @include type-style('label-01');
+              color: $text-secondary;
+              display: flex;
+              align-items: center;
+              gap: $spacing-02;
+            }
+
+            .circle {
+              display: flex;
+              align-items: center;
+
+              svg {
+                height: 14px;
+                width: 14px;
+              }
+
+              &.critical {
+                color: $support-error;
+              }
+
+              &.cautious {
+                color: $support-warning;
+              }
+
+              &.stable {
+                color: $support-success;
+              }
+            }
+          }
+
+          .card-label {
+            @include type-style('heading-compact-02');
+            color: $text-primary;
+            margin-bottom: $spacing-07;
+            flex: 1;
+          }
+
+          .card-count {
+            @include type-style('heading-05');
+            color: $text-primary;
+            margin-bottom: $spacing-03;
+          }
+
+          .card-footer {
+            display: flex;
+            flex-direction: row;
+            align-items: center;
+            gap: $spacing-02;
+            @include type-style('label-01');
+            color: $text-secondary;
+            margin-bottom: $spacing-06;
+
+            span {
+              color: $text-secondary;
+              @include type-style('label-01');
+            }
+
+            .arrow-value {
+              @include type-style('label-01');
+              display: flex;
+              align-items: center;
+              gap: $spacing-01;
+
+              svg {
+                width: 12px;
+                height: 12px;
+              }
+
+              &.success-text {
+                color: $support-success;
+              }
+
+              &.error-text {
+                color: $support-error;
+              }
+            }
+          }
+        }
+      }
+
+      .c4p--empty-state__header {
+        @include type-style('body-compact-02');
+      }
+
+      .c4p--empty-state__subtitle {
+        @include type-style('label-01');
+      }
+    }
+
+    .actions-to-perf {
+      .card-outer-div {
+        margin-top: 8px;
+
+        .card {
+          border: 1px solid $border-subtle;
+          font-size: 12px;
+
+          .card-header {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 10px;
+
+            .label-text {
+              display: flex;
+              align-items: center;
+              gap: 5px;
+            }
+
+            .circle {
+              width: 10px;
+              height: 10px;
+              border-radius: 50%;
+
+              &.critical {
+                background-color: $support-error;
+              }
+
+              &.review {
+                background-color: $support-warning;
+              }
+
+              &.operational {
+                background-color: $support-success;
+              }
+            }
+          }
+
+          .count {
+            font-size: 20px;
+            font-weight: 600;
+          }
+
+          .main-text {
+            font-size: 14px;
+            margin-bottom: 5px;
+          }
+        }
+      }
+    }
+  }
+
+  .c4p--page-header__content__title-wrapper {
+    display: none;
+  }
+
+  .cds--tab-content {
+    padding: $spacing-05 $spacing-08;
+  }
+
+  // 425px - Large - Mobile
+  @media (max-width: 426px) {
+
+    .cds--css-grid-column {
+      margin: 0 !important;
+    }
+
+    .page-header-content-grid {
+      margin: $spacing-05;
+    }
+
+    .forecast-container {
+      .status-overview-div {
+        margin: $spacing-05;
+      }
+
+      .tabs-outer-div {
+        padding: $spacing-05;
+      }
+    }
+
+
+
+    .cds--tab-content {
+      padding: $spacing-05;
+    }
+  }
+
+  // 320px - Small (sm breakpoint) - Mobile
+  @media (max-width: 320px) {
+    .starter-text {
+      padding-right: 0 !important;
+    }
+
+    .tabs-outer-div {
+      padding: $spacing-05;
+    }
+  }
+
+  // Additional responsive adjustments for very small screens
+  @media (max-width: 280px) {
+    .starter-text {
+      padding-right: 0 !important;
+    }
+
+    .tabs-outer-div {
+      padding: $spacing-05;
+    }
+  }
+
+}
+
+// Raise Carbon tooltips above the PageHeader sticky (z-index: 7999)
+.cds--tooltip-content,
+.cds--popover-content {
+  z-index: 8001 !important;
+}

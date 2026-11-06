@@ -1,0 +1,40 @@
+.page-not-found {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  background-color: #f4f4f4;
+  padding: 2rem;
+
+  &__content {
+    text-align: center;
+    max-width: 600px;
+  }
+
+  &__code {
+    font-size: 120px;
+    font-weight: 700;
+    line-height: 1;
+    margin: 0;
+    color: #161616;
+    letter-spacing: -2px;
+  }
+
+  &__title {
+    font-size: 32px;
+    font-weight: 600;
+    margin: 1rem 0;
+    color: #161616;
+  }
+
+  &__description {
+    font-size: 16px;
+    color: #525252;
+    margin-bottom: 2rem;
+    line-height: 1.5;
+  }
+
+  &__button {
+    margin-top: 1rem;
+  }
+}

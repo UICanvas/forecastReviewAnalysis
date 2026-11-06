@@ -1,0 +1,12 @@
+# PLACEHOLDER — UAT overrides (fill in when UAT is stood up).
+environment: uat
+replicaCount: 2
+image:
+  repository: us.icr.io/askfin-tff-uat/ft-asset-tff-dpai-fe/frontend
+  tag: v1.0.0
+ingress:
+  className: private-iks-k8s-nginx
+  host: tff-uat.iks-askfin-tff-uat-REPLACE-0000.us-south.containers.appdomain.cloud
+  tls:
+    enabled: true
+    secretName: iks-askfin-tff-uat-REPLACE-0000
